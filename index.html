@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operational Control Tower — Anonymized Bottleneck &amp; Solution Atlas</title>
+  <meta name="description" content="An interactive 3D Operational Control Tower unifying recurring operational bottlenecks across 41 anonymized system prototypes into one repeatable detection, reasoning, and resolution framework." />
+
+  <!-- Typography: Space Grotesk + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Atmospheric dot-grid + subtle noise grain backdrop -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-vignette"></div>
+    <div class="bg-dotgrid"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- 1. Sticky Glass Header -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#overview" class="brand" aria-label="Operational Control Tower Home">
+        <span class="brand-mark" id="brand-monogram">OCT</span>
+        <span class="brand-name" id="brand-name">Operational Control Tower</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#systems" class="nav-link">Systems</a>
+        <a href="#methodology" class="nav-link">Methodology</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="counter-pill" id="live-counter-pill" aria-live="polite">
+          <span class="pulse-dot emerald"></span>
+          <span id="live-counter-text">41 Systems</span>
+        </span>
+        <a href="#systems" class="btn btn-primary btn-sm">Explore Systems</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section (Split Layout + Interactive 3D Topology Scene) -->
+    <section class="hero-section" id="overview">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill" id="hero-badge">
+            <span class="pulse-dot cyan"></span>
+            <span>Anonymized Operational Bottleneck Atlas</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-headline">
+            Every recurring bottleneck, unified into one control tower.
+          </h1>
+
+          <p class="hero-subheadline" id="hero-subheadline">
+            Manual spreadsheets, silent SLA breaches, fake delivery scans, delayed refunds, and
+            fragmented compliance checks across dozens of operations teams — mapped into one
+            anonymized system of repeatable detection, reasoning, and resolution.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#systems" class="btn btn-primary">
+              <span id="hero-primary-cta">Explore Systems</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#architecture" class="btn btn-secondary">
+              <span id="hero-secondary-cta">View Methodology</span>
+            </a>
+          </div>
+
+          <!-- Compact 4-slot dynamic telemetry strip -->
+          <div class="telemetry-strip" id="telemetry-strip" aria-label="System telemetry summary">
+            <!-- Populated dynamically from prototypes data -->
+          </div>
+        </div>
+
+        <!-- Right: Interactive 3D Topology Scene -->
+        <div class="hero-stage-wrap">
+          <div class="hero-stage glass-card" id="topology-container">
+            <div class="stage-hud-top">
+              <span class="mono-label">LIVE TOPOLOGY // CLUSTER MAP</span>
+              <span class="mono-label muted" id="topology-mode-badge">WEBGL</span>
+            </div>
+            <div id="topology-canvas-host" class="topology-canvas-host" role="img" aria-label="Interactive 3D cluster topology of operational bottleneck categories"></div>
+            <div class="stage-hud-bottom">
+              <div class="cluster-legend" id="cluster-legend">
+                <!-- Populated dynamically from categories -->
+              </div>
+              <span class="mono-hint">Drag to tilt · Click a cluster node to filter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Systems Showcase + Control Bar -->
+    <section class="section systems-section" id="systems">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-label">BOTTLENECK ATLAS</span>
+            <h2 class="section-title">Anonymized Operational Systems</h2>
+            <p class="section-subtitle">
+              Real recurring bottlenecks across Logistics, Commerce, and Compliance — stripped of company names and structured into repeatable 4-layer solutions.
+            </p>
+          </div>
+          <div class="results-summary mono-label" id="results-summary">Showing 41 of 41 systems</div>
+        </div>
+
+        <!-- Control Bar: Search, Category Pills, Host Pills, View Switcher -->
+        <div class="control-bar glass-card">
+          <div class="control-row-top">
+            <div class="search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search bottlenecks, signals, solutions, or stack..."
+                aria-label="Search systems"
+                autocomplete="off"
+              />
+              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div class="view-switcher" role="group" aria-label="View mode">
+              <button type="button" class="view-btn active" id="view-grid-btn" data-view="grid" aria-pressed="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>Grid</span>
+              </button>
+              <button type="button" class="view-btn" id="view-matrix-btn" data-view="matrix" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>Matrix</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-row-filters">
+            <div class="filter-group">
+              <span class="filter-label mono-label">CLUSTER</span>
+              <div class="pill-row" id="category-pills" role="group" aria-label="Filter by category"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label mono-label">RUNTIME</span>
+              <div class="pill-row" id="host-pills" role="group" aria-label="Filter by runtime host"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Card Grid View -->
+        <div class="cards-grid" id="cards-grid" aria-live="polite"></div>
+
+        <!-- Matrix Table View -->
+        <div class="matrix-shell glass-card" id="matrix-shell" hidden>
+          <div class="mobile-scroll-hint mono-label">Scroll horizontally to inspect all columns →</div>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Domain / System</th>
+                  <th>Cluster</th>
+                  <th>Problem Bottleneck</th>
+                  <th>Resolution Approach</th>
+                  <th>Stack</th>
+                  <th>Status</th>
+                  <th class="col-action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state glass-card" id="empty-state" hidden>
+          <p class="empty-title">No matching operational systems found.</p>
+          <p class="empty-sub">Try broadening your search terms or clearing the active cluster and runtime filters.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Architecture Blueprint Section (Interactive 3D 4-Layer Overview) -->
+    <section class="section architecture-section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-label">REFERENCE ARCHITECTURE</span>
+            <h2 class="section-title">One 4-Layer Pipeline Behind Every Solution</h2>
+            <p class="section-subtitle">
+              Every prototype—whether freight disputes, return shields, or KYC triage—follows the same decoupled flow from raw friction signals to verified resolution.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-overview-grid">
+          <div class="arch-stage-panel glass-card">
+            <div class="stage-hud-top">
+              <span class="mono-label">INTERACTIVE 3D STACK</span>
+              <button type="button" class="chip-btn mono-label" id="overview-explode-btn">Explode Layers</button>
+            </div>
+            <div id="overview-isometric-host" class="iso-host iso-host-lg"></div>
+            <div class="stage-hud-bottom">
+              <span class="mono-hint">Drag to rotate · Hover or click any plane to inspect</span>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel glass-card" id="overview-arch-details">
+            <!-- Populated dynamically when a plane is selected -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Methodology Section (Scroll-Linked 4-Stage Timeline) -->
+    <section class="section methodology-section" id="methodology">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-label">EXECUTION BLUEPRINT</span>
+            <h2 class="section-title">From Bottleneck Discovery to Closed-Loop Action</h2>
+            <p class="section-subtitle">
+              A disciplined four-stage process applied consistently across every operational domain to replace guesswork with auditable control.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-shell" id="methodology-timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+          <div class="timeline-grid" id="methodology-grid">
+            <!-- Populated dynamically from meta.methodology -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer / Contact Band -->
+  <footer class="footer-band" id="contact">
+    <div class="container">
+      <div class="footer-card glass-card">
+        <div class="footer-main">
+          <div>
+            <span class="section-kicker mono-label">CONTROL TOWER // CONTACT</span>
+            <h2 class="footer-title" id="footer-owner-name">Portfolio Owner</h2>
+            <p class="footer-role" id="footer-owner-role">Operations Systems &amp; Applied AI Builder</p>
+            <p class="footer-note">All systems showcased above are anonymized representations of real operational bottlenecks built without disclosing company identities or unverified KPIs.</p>
+          </div>
+
+          <div class="footer-actions">
+            <button type="button" class="btn btn-primary" id="copy-email-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copy-email-label">Copy Email</span>
+            </button>
+            <div class="social-row" id="footer-social-links"></div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Ticker -->
+        <div class="ticker-wrap" aria-label="Technology stack">
+          <div class="ticker-track" id="tech-ticker-track"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom mono-label muted">
+        <span>Operational Control Tower · Anonymized Prototype Atlas</span>
+        <span id="footer-count-note">41 Systems · Data-driven schema</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. Case-Study Inspector Drawer (Full-Height Slide-Over Modal) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="inspector-drawer"
+    id="inspector-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <div class="drawer-meta-row">
+          <span class="cat-pill" id="drawer-cat-pill">Cluster</span>
+          <span class="status-pill" id="drawer-status-pill">
+            <span class="pulse-dot"></span>
+            <span id="drawer-status-text">Pilot</span>
+          </span>
+          <span class="mono-label muted" id="drawer-host-label">Static CDN</span>
+        </div>
+        <h2 class="drawer-title" id="drawer-title">System Title</h2>
+        <p class="drawer-domain" id="drawer-domain">Anonymized Domain</p>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Close inspector drawer">&times;</button>
+    </div>
+
+    <!-- Animated Tab Bar with sliding indicator -->
+    <div class="drawer-tabs" role="tablist" aria-label="Case study sections">
+      <div class="drawer-tab-indicator" id="drawer-tab-indicator" aria-hidden="true"></div>
+      <button type="button" role="tab" class="drawer-tab active" data-tab="problem" aria-selected="true">Problem</button>
+      <button type="button" role="tab" class="drawer-tab" data-tab="steps" aria-selected="false">How We Proceeded</button>
+      <button type="button" role="tab" class="drawer-tab" data-tab="architecture" aria-selected="false">3D Architecture</button>
+      <button type="button" role="tab" class="drawer-tab" data-tab="preview" aria-selected="false">Live Preview</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Populated dynamically per selected record & tab -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-footer-stack" id="drawer-footer-stack"></div>
+      <div class="drawer-footer-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="drawer-prev-btn">← Prev</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="drawer-next-btn">Next →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Data Layer (works seamlessly via file:// and HTTP) -->
+  <script src="./src/data/prototypes.js"></script>
+  <!-- Optional Three.js CDN with graceful SVG fallback if offline/blocked -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <!-- 3D Engines -->
+  <script src="./topology3d.js" defer></script>
+  <script src="./isometric3d.js" defer></script>
+  <!-- Main App -->
+  <script src="./app.js" defer></script>
+</body>
+</html>
