@@ -1318,21 +1318,9 @@
     <section class="hero" id="overview" data-theme="dark">
       <div class="container hero-center" id="hero-copy">
         <h1 class="hero-title">
-          <span class="hero-line">
-            <span>We turn operational</span>
-            <span class="inline-icon" id="hero-icon-a" aria-hidden="true">
-              <svg class="active" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/></svg>
-            </span>
-          </span>
-          <span class="hero-line">
-            <span>bottlenecks into</span>
-            <span class="inline-icon" id="hero-icon-b" aria-hidden="true">
-              <svg class="active" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
-            </span>
-            <span>automated systems.</span>
-          </span>
+          <span class="hero-line">We turn operational</span>
+          <span class="hero-line">bottlenecks into</span>
+          <span class="hero-line">automated systems.</span>
         </h1>
 
         <p class="hero-sub">Turning recurring logistics, commerce, and compliance bottlenecks into structured 4-layer systems built for real operations.</p>
@@ -1923,6 +1911,7 @@
     if (!reduceMotion) {
       const cycle = (id, delay) => {
         const icons = document.querySelectorAll(`#${id} svg`);
+        if (!icons.length) return;
         let i = 0;
         setTimeout(() => setInterval(() => {
           icons[i].classList.remove("active");
