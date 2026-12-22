@@ -1749,3 +1749,39 @@ button, input { font-family: inherit; color: inherit; }
   .preloader { display: none !important; }
   .ticker-track { animation: none; }
 }
+
+/* ==================== BOLD BRAND BACKGROUND SHADES ==================== */
+html,
+body {
+  background-color: #eceff4;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 8% 0%, rgba(148, 163, 184, 0.32) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 94% 6%, rgba(30, 64, 175, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 88% 92%, rgba(21, 128, 61, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 48% at 12% 96%, rgba(100, 116, 139, 0.28) 0%, transparent 60%),
+    linear-gradient(180deg, #f3f5f8 0%, #eaeef3 52%, #e4e9f0 100%);
+  background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    background-attachment: scroll !important;
+  }
+}
+
+.section {
+  background: transparent;
+}
+
+.card,
+.stage-card,
+.index-strip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 246, 250, 0.92) 100%);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+.topbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(239, 242, 247, 0.90) 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.16);
+}
