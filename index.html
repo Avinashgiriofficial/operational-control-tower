@@ -1293,8 +1293,7 @@
         <span>CONTROL TOWER</span>
       </a>
       <div class="pill-right">
-        <button class="glass-btn glass-btn-dark glass-btn-sm" id="nav-json-btn" type="button" data-invert-btn="true">↗ JSON</button>
-        <a href="#contact" class="glass-btn glass-btn-dark glass-btn-sm hide-xs" data-invert-btn="true">Contact</a>
+        <a href="#contact" class="glass-btn glass-btn-dark glass-btn-sm" data-invert-btn="true">Contact</a>
       </div>
     </nav>
 
@@ -1318,11 +1317,6 @@
     <!-- CHAPTER 1 — DARK VORTEX HERO -->
     <section class="hero" id="overview" data-theme="dark">
       <div class="container hero-center" id="hero-copy">
-        <div class="hero-eyebrow-pill">
-          <span class="micro-sq" aria-hidden="true"></span>
-          <span>Operational Solution Atlas</span>
-        </div>
-
         <h1 class="hero-title">
           <span class="hero-line">
             <span>We turn operational</span>
@@ -1395,10 +1389,6 @@
             </div>
 
             <button class="glass-btn glass-btn-light glass-btn-sm hidden" id="reset-filters-btn" type="button">Reset</button>
-            <button class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb" id="open-json-btn" type="button">
-              <span>Load JSON</span>
-              <span class="glass-orb" aria-hidden="true">↑</span>
-            </button>
           </div>
         </div>
 
@@ -1549,10 +1539,6 @@
           </button>
 
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-            <button class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb" id="footer-load-json" type="button">
-              <span>Load Full JSON</span>
-              <span class="glass-orb" aria-hidden="true">↑</span>
-            </button>
             <a href="#overview" class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb">
               <span>Back to Top</span>
               <span class="glass-orb" aria-hidden="true">↑</span>
@@ -1592,7 +1578,6 @@
             <a href="#faq">FAQ</a>
           </div>
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
-            <button class="glass-btn glass-btn-light glass-btn-sm" id="footer-dl-template" type="button">Schema JSON</button>
             <span class="mono" style="font-size:10.5px;color:var(--ink-faint);">Operational Control Tower</span>
           </div>
         </div>
@@ -2367,11 +2352,9 @@
           </div>
           <div class="d-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <span style="font-size:12.5px;color:var(--dark-muted);">Full system walkthroughs available on request.</span>
-            <button class="glass-btn glass-btn-dark glass-btn-sm" id="copy-record-json" type="button">Copy Record JSON</button>
           </div>
         `;
         document.getElementById("sim-toggle-btn").addEventListener("click", () => { state.simResolved = !state.simResolved; renderDrawer(); });
-        document.getElementById("copy-record-json").addEventListener("click", () => copyText(JSON.stringify(r, null, 2), "Record JSON copied"));
       }
     }
 
@@ -2387,7 +2370,10 @@
       if (el) el.addEventListener("click", openJson);
     });
     ["json-close", "json-cancel"].forEach(id => document.getElementById(id).addEventListener("click", closeJson));
-    ["json-dl-template", "footer-dl-template"].forEach(id => document.getElementById(id).addEventListener("click", downloadSchemaTemplate));
+    ["json-dl-template", "footer-dl-template"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", downloadSchemaTemplate);
+    });
 
     const dropZone = document.getElementById("drop-zone");
     const readJsonFile = (file) => {
