@@ -1165,7 +1165,53 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Mobile Grouped Horizontal Swipe Carousels (<= 768px) */
+    .mobile-groups { display: none; flex-direction: column; gap: 28px; }
+    .m-group { display: flex; flex-direction: column; gap: 12px; }
+    .m-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+    }
+    .m-group-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .m-group-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+    .m-swipe-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 10px;
+      scrollbar-width: none;
+    }
+    .m-swipe-row::-webkit-scrollbar { display: none; }
+    .m-swipe-row .sys-card {
+      flex: 0 0 84vw;
+      max-width: 340px;
+      scroll-snap-align: start;
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+
     @media (max-width: 760px) {
+      .systems-grid { display: none !important; }
+      .mobile-groups:not(.hidden) { display: flex; }
       .container { padding-inline: 16px; }
       .hero { min-height: auto; padding: 104px 0 56px; }
       .hero-title { font-size: clamp(34px, 9.8vw, 58px); line-height: 1.03; letter-spacing: -0.045em; }
@@ -1356,8 +1402,11 @@
           </div>
         </div>
 
-        <!-- Editorial Grid View -->
+        <!-- Editorial Grid View (Desktop 3-col) -->
         <div class="systems-grid" id="systems-grid"></div>
+
+        <!-- Mobile Grouped Horizontal Swipe Carousels (<= 760px) -->
+        <div class="mobile-groups" id="mobile-groups" aria-label="Grouped mobile systems"></div>
 
         <!-- Matrix Table View -->
         <div class="matrix-shell hidden" id="matrix-shell">
@@ -1929,31 +1978,15 @@
       requestAnimationFrame(() => updateSegThumb("cluster-seg", "cluster-thumb"));
     }
 
-    function renderAtlas() {
-      const list = getFiltered();
-      const counterEl = document.getElementById("atlas-counter");
-      if (counterEl) counterEl.textContent = `Showing ${list.length} of ${state.records.length} systems`;
+    function mobileGroupLabel(cluster) {
+      if (cluster === "Commerce") return "D2C & Commerce";
+      if (cluster === "Compliance & SaaS") return "B2B & SaaS Ops";
+      if (cluster === "Logistics") return "Logistics & Freight";
+      return cluster;
+    }
 
-      const hasFilter = state.cluster !== "All" || state.search.trim().length > 0;
-      document.getElementById("reset-filters-btn").classList.toggle("hidden", !hasFilter);
-      document.getElementById("search-clear").classList.toggle("hidden", !state.search);
-
-      const grid = document.getElementById("systems-grid");
-      const matrix = document.getElementById("matrix-shell");
-      const tbody = document.getElementById("matrix-tbody");
-
-      grid.classList.toggle("hidden", state.view !== "grid");
-      matrix.classList.toggle("hidden", state.view !== "matrix");
-
-      if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;padding:48px;text-align:center;color:var(--ink-muted);border:1px solid var(--line-light);border-radius:20px;">No systems match your current search or cluster filter.</div>`;
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;">No systems match your current filter.</td></tr>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(item => {
-        const realIdx = state.records.indexOf(item);
-        return `
+    function buildCardHtml(item, realIdx) {
+      return `
           <article class="sys-card pre-reveal">
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div class="sys-card-top">
@@ -1975,9 +2008,62 @@
             </div>
           </article>
         `;
-      }).join("");
+    }
+
+    function renderAtlas() {
+      const list = getFiltered();
+      const counterEl = document.getElementById("atlas-counter");
+      if (counterEl) counterEl.textContent = `Showing ${list.length} of ${state.records.length} systems`;
+
+      const hasFilter = state.cluster !== "All" || state.search.trim().length > 0;
+      document.getElementById("reset-filters-btn").classList.toggle("hidden", !hasFilter);
+      document.getElementById("search-clear").classList.toggle("hidden", !state.search);
+
+      const grid = document.getElementById("systems-grid");
+      const mobileGroups = document.getElementById("mobile-groups");
+      const matrix = document.getElementById("matrix-shell");
+      const tbody = document.getElementById("matrix-tbody");
+
+      grid.classList.toggle("hidden", state.view !== "grid");
+      mobileGroups.classList.toggle("hidden", state.view !== "grid");
+      matrix.classList.toggle("hidden", state.view !== "matrix");
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:48px;text-align:center;color:var(--ink-muted);border:1px solid var(--line-light);border-radius:20px;">No systems match your current search or cluster filter.</div>`;
+        mobileGroups.innerHTML = `<div style="padding:36px 20px;text-align:center;color:var(--ink-muted);border:1px solid var(--line-light);border-radius:18px;">No systems match your current search or cluster filter.</div>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;">No systems match your current filter.</td></tr>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => buildCardHtml(item, state.records.indexOf(item))).join("");
+
+      // Grouped horizontal swipe rows for mobile (D2C, B2B, Logistics)
+      const grouped = new Map();
+      ["Commerce", "Compliance & SaaS", "Logistics"].forEach(k => grouped.set(k, []));
+      list.forEach(item => {
+        const key = item.cluster || "Operations";
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(item);
+      });
+
+      mobileGroups.innerHTML = Array.from(grouped.entries())
+        .filter(([, items]) => items.length > 0)
+        .map(([cluster, items]) => `
+          <div class="m-group">
+            <div class="m-group-head">
+              <h3 class="m-group-title">${esc(mobileGroupLabel(cluster))}</h3>
+              <span class="m-group-meta">Swipe → (${items.length})</span>
+            </div>
+            <div class="m-swipe-row">
+              ${items.map(item => buildCardHtml(item, state.records.indexOf(item))).join("")}
+            </div>
+          </div>
+        `).join("");
 
       grid.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => openDrawer(Number(btn.dataset.open), btn.dataset.tab));
+      });
+      mobileGroups.querySelectorAll("[data-open]").forEach(btn => {
         btn.addEventListener("click", () => openDrawer(Number(btn.dataset.open), btn.dataset.tab));
       });
 
