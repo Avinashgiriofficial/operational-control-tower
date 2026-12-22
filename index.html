@@ -1,357 +1,2362 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operational Atlas — Anonymized Systems &amp; Bottleneck Control Tower</title>
-  <meta name="description" content="An editorial, monochrome interactive atlas unifying 41 recurring operational bottlenecks across Logistics, Commerce, and Compliance into repeatable 4-layer solutions — zero company names disclosed." />
-
-  <!-- Typography: Plus Jakarta Sans + IBM Plex Mono + Caveat -->
+  <title>Operational Control Tower — Anonymized Bottleneck &amp; Solution Atlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. STRICT MONOCHROME EDITORIAL TOKENS
+       ===================================================================== */
+    :root {
+      --obsidian: #050608;
+      --obsidian-panel: rgba(12, 14, 18, 0.72);
+      --white: #FFFFFF;
+      --surface-light: #F4F5F7;
+      --ink: #0B0D11;
+      --ink-muted: #525866;
+      --ink-faint: #737B8C;
+      --dark-ink: #F8FAFC;
+      --dark-muted: #94A3B8;
+      --dark-faint: #64748B;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-dark-soft: rgba(255, 255, 255, 0.08);
+      --line-light: rgba(11, 13, 17, 0.10);
+      --line-light-strong: rgba(11, 13, 17, 0.22);
+      --accent: #A7ADB8;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  <link rel="stylesheet" href="./styles.css" />
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--obsidian);
+      color: var(--dark-ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--obsidian);
+      line-height: 1.55;
+      min-width: 320px;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    ::selection { background: rgba(148, 163, 184, .24); color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4.5vw, 56px);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    .micro-sq {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* =====================================================================
+       2. LIQUID / FROSTED OPTICAL GLASS ACTION BUTTON SYSTEM
+       ===================================================================== */
+    .glass-btn {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 40px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.22s var(--ease-spring),
+        box-shadow 0.22s var(--ease-spring),
+        border-color 0.22s var(--ease-spring),
+        background 0.22s var(--ease-spring),
+        color 0.22s var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        110px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.34),
+        transparent 68%
+      );
+      z-index: 0;
+    }
+
+    .glass-btn::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -130%;
+      width: 75%;
+      height: 180%;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.32) 50%,
+        transparent 80%
+      );
+      transform: skewX(-18deg);
+      pointer-events: none;
+      transition: left 0.58s var(--ease-spring);
+      z-index: 0;
+    }
+
+    .glass-btn > * { position: relative; z-index: 1; }
+    .glass-btn:hover { transform: translateY(-2px); }
+    .glass-btn:hover::after { opacity: 1; }
+    .glass-btn:hover::before { left: 145%; }
+    .glass-btn:active { transform: scale(0.97) translateY(0); }
+    .glass-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .glass-btn:disabled::before, .glass-btn:disabled::after { display: none; }
+
+    .glass-btn-sm { padding: 7px 14px; font-size: 10px; gap: 7px; min-height: 32px; }
+    .glass-btn-lg { padding: 15px 26px; font-size: 12px; gap: 14px; }
+    .glass-btn-orb { padding-right: 7px; }
+    .glass-btn-lg.glass-btn-orb { padding-right: 9px; }
+
+    .glass-orb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.28s var(--ease-spring), background 0.22s ease;
+    }
+
+    .glass-btn-sm .glass-orb { width: 22px; height: 22px; font-size: 11px; }
+    .glass-btn-lg .glass-orb { width: 36px; height: 36px; font-size: 15px; }
+    .glass-btn:hover .glass-orb { transform: translateX(2px) rotate(-12deg); }
+
+    .glass-btn-dark {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.09) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 10px 28px rgba(0, 0, 0, 0.46),
+        0 2px 6px rgba(0, 0, 0, 0.35);
+      color: var(--dark-ink);
+    }
+
+    .glass-btn-dark:hover {
+      border-color: rgba(255, 255, 255, 0.40);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+        0 14px 34px rgba(0, 0, 0, 0.56),
+        0 4px 10px rgba(0, 0, 0, 0.42);
+    }
+
+    .glass-btn-dark .glass-orb {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    .glass-btn-dark-primary {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(226, 232, 240, 0.80) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1.5px 0 #FFFFFF,
+        inset 0 -2px 4px rgba(15, 23, 42, 0.08),
+        0 12px 34px rgba(255, 255, 255, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.40);
+      color: #050608;
+      font-weight: 600;
+    }
+
+    .glass-btn-dark-primary:hover {
+      border-color: #FFFFFF;
+      box-shadow:
+        inset 0 2px 0 #FFFFFF,
+        inset 0 -2px 4px rgba(15, 23, 42, 0.10),
+        0 16px 40px rgba(255, 255, 255, 0.24),
+        0 6px 14px rgba(0, 0, 0, 0.48);
+    }
+
+    .glass-btn-dark-primary .glass-orb {
+      background: rgba(5, 6, 8, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .glass-btn-light {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(235, 239, 245, 0.56) 55%, rgba(255, 255, 255, 0.80) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(11, 13, 17, 0.13);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(11, 13, 17, 0.06),
+        0 10px 26px rgba(11, 13, 17, 0.08),
+        0 2px 5px rgba(11, 13, 17, 0.04);
+      color: var(--ink);
+    }
+
+    .glass-btn-light::after {
+      background: radial-gradient(
+        110px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.9),
+        rgba(11, 13, 17, 0.04) 68%
+      );
+    }
+
+    .glass-btn-light:hover {
+      border-color: rgba(11, 13, 17, 0.26);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(11, 13, 17, 0.09),
+        0 14px 30px rgba(11, 13, 17, 0.12),
+        0 3px 8px rgba(11, 13, 17, 0.06);
+    }
+
+    .glass-btn-light .glass-orb {
+      background: rgba(11, 13, 17, 0.06);
+      border: 1px solid rgba(11, 13, 17, 0.12);
+      color: var(--ink);
+    }
+
+    .glass-btn-light-primary {
+      background: linear-gradient(135deg, rgba(24, 27, 34, 0.94) 0%, rgba(5, 6, 8, 0.84) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(11, 13, 17, 0.84);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 14px 32px rgba(5, 6, 8, 0.22),
+        0 4px 10px rgba(5, 6, 8, 0.12);
+      color: #FFFFFF;
+    }
+
+    .glass-btn-light-primary:hover {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+        0 18px 36px rgba(5, 6, 8, 0.28),
+        0 6px 14px rgba(5, 6, 8, 0.16);
+    }
+
+    .glass-btn-light-primary .glass-orb {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .glass-icon-btn { width: 38px; height: 38px; padding: 0; border-radius: 50%; flex-shrink: 0; }
+    .glass-icon-btn-sm { width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+
+    /* Sliding-Thumb Segmented Glass Control Troughs */
+    .glass-segmented {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 2px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .glass-segmented::-webkit-scrollbar { display: none; }
+
+    .glass-segmented.light {
+      background: linear-gradient(135deg, rgba(244, 245, 247, 0.92), rgba(235, 239, 245, 0.72));
+      border: 1px solid rgba(11, 13, 17, 0.10);
+      box-shadow: inset 0 1px 3px rgba(11, 13, 17, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-segmented.dark {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: transform 0.32s var(--ease-spring), width 0.32s var(--ease-spring);
+      z-index: 0;
+    }
+
+    .glass-segmented.light .glass-seg-thumb {
+      background: linear-gradient(135deg, rgba(24, 27, 34, 0.94), rgba(5, 6, 8, 0.86));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(5, 6, 8, 0.18);
+    }
+
+    .glass-segmented.dark .glass-seg-thumb {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-seg-item {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.22s ease;
+    }
+
+    .glass-segmented.light .glass-seg-item { color: var(--ink-muted); }
+    .glass-segmented.light .glass-seg-item.active { color: #FFFFFF; }
+    .glass-segmented.dark .glass-seg-item { color: rgba(255, 255, 255, 0.58); }
+    .glass-segmented.dark .glass-seg-item.active { color: #FFFFFF; }
+
+    /* =====================================================================
+       3. ONE PERSISTENT FULL-VIEWPORT PARTICLE VORTEX CANVAS
+       ===================================================================== */
+    #vortex-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+      background: var(--obsidian);
+      opacity: .72;
+    }
+
+    .page-layer { position: relative; z-index: 1; }
+
+    /* =====================================================================
+       4. AUTO-INVERTING CENTERED FLOATING PILL HEADER + DROPDOWN
+       ===================================================================== */
+    .nav-shell {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 660px;
+      min-height: 52px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: linear-gradient(135deg, rgba(16, 18, 24, 0.78), rgba(8, 10, 14, 0.68));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .12);
+      color: var(--dark-ink);
+      transition: background 0.3s var(--ease-spring), border-color 0.3s var(--ease-spring), color 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+    }
+
+    .nav-pill.light {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.76));
+      border-color: rgba(11, 13, 17, 0.12);
+      color: var(--ink);
+      box-shadow: 0 12px 34px rgba(11, 13, 17, .10), inset 0 1px 0 rgba(255, 255, 255, .8);
+    }
+
+    .pill-left { justify-self: start; display: flex; align-items: center; }
+    .pill-right { justify-self: end; display: flex; align-items: center; gap: 6px; }
+
+    .pill-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      justify-self: center;
+      white-space: nowrap;
+    }
+
+    .spin-slow { animation: spin360 18s linear infinite; }
+    @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hamburger { width: 13px; height: 7px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hamburger span { display: block; width: 100%; height: 1.5px; background: currentColor; transition: transform 0.24s var(--ease-spring); }
+    .menu-toggle[aria-expanded="true"] .hamburger span:first-child { transform: translateY(2.75px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .hamburger span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+    .nav-dropdown {
+      width: 100%;
+      max-width: 660px;
+      margin-top: 10px;
+      padding: 24px 26px 20px;
+      border-radius: 26px;
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      background: rgba(10, 12, 16, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .34);
+      color: var(--dark-ink);
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-spring), transform 0.26s var(--ease-spring), background 0.26s ease, color 0.26s ease;
+    }
+
+    .nav-dropdown.light {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(11, 13, 17, 0.12);
+      color: var(--ink);
+    }
+
+    .nav-dropdown.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .dd-links { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 18px; }
+    .dd-links a {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      padding: 4px 14px;
+      opacity: 0.82;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .dd-links a:hover { opacity: 1; transform: translateY(-1px); }
+
+    .dd-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(128, 128, 128, 0.22);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    /* =====================================================================
+       5. CHAPTER 1 — DARK VORTEX HERO
+       ===================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 124px 0 64px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-center {
+      max-width: 980px;
+      margin: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      will-change: transform, opacity;
+    }
+
+    .hero-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.88);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6.6vw, 5.75rem);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.055em;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .hero-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(10px, 1.6vw, 20px);
+    }
+
+    .inline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(44px, 6vw, 76px);
+      height: clamp(44px, 6vw, 76px);
+      border-radius: 22%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      position: relative;
+      vertical-align: middle;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .inline-icon svg {
+      width: 56%;
+      height: 56%;
+      position: absolute;
+      opacity: 0;
+      transform: scale(0.72) rotate(-18deg);
+      transition: opacity 0.48s var(--ease-spring), transform 0.58s var(--ease-spring);
+    }
+
+    .inline-icon svg.active { opacity: 1; transform: scale(1) rotate(0deg); }
+
+    .hero-sub {
+      max-width: 660px;
+      font-size: clamp(14.5px, 1.5vw, 16.5px);
+      color: var(--dark-muted);
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; }
+    .hero-foot { display: flex; justify-content: center; padding-top: 28px; }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: rgba(190, 196, 206, 0.72);
+    }
+
+    /* =====================================================================
+       6. SEAMLESS ROUNDED CHAPTER BRIDGES
+       ===================================================================== */
+    .white-sheet {
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: clamp(22px, 3.2vw, 34px);
+      margin-top: -32px;
+      box-shadow: 0 -1px 0 rgba(255, 255, 255, .5), 0 -24px 80px rgba(0, 0, 0, .12), 0 28px 80px rgba(0, 0, 0, 0.42);
+      padding: clamp(68px, 8.5vw, 120px) 0;
+    }
+
+    .white-finale {
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      color: var(--ink);
+      border-top-left-radius: clamp(22px, 3.2vw, 34px);
+      border-top-right-radius: clamp(22px, 3.2vw, 34px);
+      margin-top: -32px;
+      box-shadow: 0 -28px 80px rgba(0, 0, 0, 0.42);
+      padding: clamp(80px, 10vw, 136px) 0 44px;
+    }
+
+    /* =====================================================================
+       7. CHAPTER 2 — PURE WHITE SYSTEMS ATLAS
+       ===================================================================== */
+    .chapter-head-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 28px;
+    }
+
+    .display-light {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.1rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .atlas-note { max-width: 440px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; }
+
+    .atlas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(244, 245, 247, 0.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line-light);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 8px 24px rgba(11, 13, 17, 0.04);
+      margin-bottom: 28px;
+    }
+
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 320px; }
+    .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .glass-search-wrap { position: relative; flex: 1 1 210px; max-width: 290px; }
+    .glass-search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); pointer-events: none; }
+
+    .glass-search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 34px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 2px rgba(11, 13, 17, 0.05);
+      font-size: 13px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-search-input:focus { outline: none; border-color: rgba(11, 13, 17, 0.35); box-shadow: 0 0 0 3px rgba(11, 13, 17, 0.06); }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+
+    .systems-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 780px) { .systems-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1180px) { .systems-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .sys-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--line-light);
+      background: var(--white);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 8px 28px rgba(11, 13, 17, .035);
+      transition: transform 0.32s var(--ease-spring), opacity 0.42s ease, filter 0.42s ease, border-color 0.22s ease, box-shadow 0.26s ease;
+    }
+
+    .sys-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent);
+      pointer-events: none;
+    }
+
+    .sys-card.pre-reveal { opacity: 0.45; filter: blur(2px); transform: translateY(14px); }
+    .sys-card.revealed { opacity: 1; filter: blur(0px); transform: translateY(0); }
+    .sys-card:hover { border-color: var(--line-light-strong); box-shadow: 0 22px 48px -28px rgba(11, 13, 17, .30), 0 1px 0 #fff inset; transform: translateY(-3px); }
+
+    .sys-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-light);
+      border: 1px solid var(--line-light);
+      color: var(--ink-muted);
+    }
+
+    .sys-title { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; letter-spacing: -0.028em; line-height: 1.22; color: var(--ink); }
+    .sys-line { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+    .sys-line strong { color: var(--ink); font-weight: 600; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mono-tag { font-family: var(--font-mono); font-size: 10px; padding: 3px 9px; border-radius: 999px; background: var(--surface-light); color: var(--ink-muted); border: 1px solid var(--line-light); }
+
+    .sys-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line-light); }
+
+    .matrix-shell { overflow-x: auto; border: 1px solid var(--line-light); border-radius: 20px; background: var(--white); }
+    table.matrix { width: 100%; border-collapse: collapse; min-width: 960px; text-align: left; }
+    table.matrix th { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 14px 16px; background: var(--surface-light); border-bottom: 1px solid var(--line-light); white-space: nowrap; }
+    table.matrix td { padding: 14px 16px; border-bottom: 1px solid var(--line-light); font-size: 13px; color: var(--ink-muted); vertical-align: top; }
+    table.matrix tbody tr:hover { background: #FAFAFB; }
+    table.matrix tbody tr:last-child td { border-bottom: none; }
+
+    /* =====================================================================
+       8. MARQUEE RIBBON + DARK VORTEX CHAPTERS
+       ===================================================================== */
+    .dark-section { position: relative; z-index: 1; isolation: isolate; color: var(--dark-ink); padding: clamp(72px, 8.5vw, 120px) 0; }
+    .dark-section > .container { position: relative; z-index: 1; }
+
+    .marquee-ribbon {
+      overflow: hidden;
+      border-top: 1px solid var(--line-dark-soft);
+      border-bottom: 1px solid var(--line-dark-soft);
+      padding: 18px 0;
+      margin-top: 32px;
+      background: rgba(5, 6, 8, 0.35);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 32px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.56);
+      animation: marquee-scroll 30s linear infinite;
+    }
+
+    @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .display-dark { font-family: var(--font-display); font-size: clamp(2.1rem, 4.8vw, 3.9rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; color: #FFFFFF; text-wrap: balance; }
+
+    .arch-split { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 40px; align-items: stretch; }
+    @media (min-width: 900px) { .arch-split { grid-template-columns: 0.92fr 1.08fr; } }
+
+    .layer-stack-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .layer-card {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(14, 17, 23, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      transition: all 0.24s var(--ease-spring);
+    }
+
+    .layer-card:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateX(3px); }
+    .layer-card.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 16px 36px -18px rgba(0, 0, 0, 0.72);
+    }
+
+    .iso-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(10, 12, 16, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 64px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    .iso-stage {
+      height: 330px;
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      border-radius: 16px;
+      border: 1px solid var(--line-dark-soft);
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.07), transparent 68%);
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .iso-stage:active { cursor: grabbing; }
+
+    .iso-stack {
+      position: relative;
+      width: 240px;
+      height: 158px;
+      transform-style: preserve-3d;
+      --rx: 56deg;
+      --rz: -36deg;
+      --spread: 26px;
+      transform: rotateX(var(--rx)) rotateZ(var(--rz));
+      transition: transform 0.14s ease-out;
+    }
+
+    .iso-plane {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 18, 25, 0.86);
+      backdrop-filter: blur(10px);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.36s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
+      box-shadow: 0 22px 36px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .iso-plane[data-idx="0"] { transform: translateZ(calc(var(--spread) * -1.5)); }
+    .iso-plane[data-idx="1"] { transform: translateZ(calc(var(--spread) * -0.5)); }
+    .iso-plane[data-idx="2"] { transform: translateZ(calc(var(--spread) * 0.5)); }
+    .iso-plane[data-idx="3"] { transform: translateZ(calc(var(--spread) * 1.5)); }
+    .iso-plane.selected { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.16); }
+
+    .method-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 38px; }
+    @media (min-width: 760px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .method-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .method-card {
+      padding: 26px 22px;
+      border-radius: 20px;
+      background: rgba(12, 14, 18, 0.60);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .method-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.48); }
+
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+
+    .faq-item {
+      border-radius: 18px;
+      border: 1px solid var(--line-dark);
+      background: rgba(12, 14, 18, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open { border-color: rgba(255, 255, 255, 0.28); }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .faq-plus-icon { display: inline-block; font-size: 18px; line-height: 1; transition: transform 0.28s var(--ease-spring); }
+    .faq-item.open .faq-plus-icon { transform: rotate(45deg); }
+    .faq-panel { max-height: 0; overflow: hidden; transition: max-height 0.32s var(--ease-spring); }
+    .faq-panel p { padding: 0 20px 20px; font-size: 14px; color: var(--dark-muted); line-height: 1.65; }
+
+    /* =====================================================================
+       9. CHAPTER 6 — PURE WHITE FINALE & 3D SPINNING COIN
+       ===================================================================== */
+    .finale-center { text-align: center; }
+
+    .finale-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.044em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .finale-sub { max-width: 480px; margin: 0 auto 32px; font-size: 15px; color: var(--ink-muted); }
+
+    .cta-card-btn {
+      width: 100%;
+      max-width: 460px;
+      justify-content: space-between;
+      padding: 12px 12px 12px 24px;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      font-family: var(--font-body);
+    }
+
+    .cta-card-text { display: flex; flex-direction: column; gap: 2px; }
+    .cta-card-title { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); }
+    .cta-card-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+    .coin-wrap { position: relative; display: inline-flex; flex-direction: column; align-items: center; margin: 64px auto 72px; perspective: 900px; }
+    .coin { width: 114px; height: 114px; position: relative; transform-style: preserve-3d; transform: rotateX(14deg) rotateY(0deg); cursor: pointer; }
+
+    .coin-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 22%, #FFFFFF 0%, #E2E8F0 42%, #64748B 82%, #0B0D11 100%);
+      border: 2px dashed rgba(11, 13, 17, 0.25);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.92), inset 0 -5px 10px rgba(0, 0, 0, 0.32);
+      backface-visibility: hidden;
+    }
+
+    .coin-face.front { transform: translateZ(7px); }
+    .coin-face.back { transform: rotateY(180deg) translateZ(7px); }
+
+    .coin-shadow {
+      width: 96px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, transparent 72%);
+      margin-top: 22px;
+      transition: transform 0.28s var(--ease-spring);
+    }
+
+    .coin-caption { position: absolute; top: -10px; right: -158px; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
+    .coin-caption span { font-family: Georgia, serif; font-style: italic; font-size: 13.5px; color: var(--ink-muted); white-space: nowrap; }
+
+    @media (max-width: 640px) {
+      .coin-caption { position: relative; top: 0; right: 0; margin-top: 12px; align-items: center; }
+      .coin-caption svg { display: none; }
+    }
+
+    .swiss-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; border-top: 1px solid var(--line-light); text-align: left; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* =====================================================================
+       10. INSPECTOR DRAWER, LOAD JSON MODAL & TOAST
+       ===================================================================== */
+    .backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(5, 6, 8, 0.72); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: min(680px, 100vw);
+      z-index: 90;
+      background: rgba(10, 12, 16, 0.92);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border-left: 1px solid var(--line-dark);
+      color: var(--dark-ink);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s var(--ease-spring);
+      box-shadow: -28px 0 64px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line-dark); display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .drawer-tabs-wrap { padding: 14px 24px; border-bottom: 1px solid var(--line-dark); }
+    .drawer-body { padding: 22px 24px; overflow-y: auto; overscroll-behavior: contain; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .drawer-foot { padding: 14px 24px; border-top: 1px solid var(--line-dark); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .d-card { padding: 18px; border-radius: 16px; border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.035); }
+    .d-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: rgba(248, 250, 252, 0.82); }
+    .d-list li { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-dark-soft); background: rgba(255, 255, 255, 0.025); }
+
+    /* Anonymized Interactive Simulator inside Live Preview Tab */
+    .sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sim-kpi { padding: 12px; border-radius: 12px; border: 1px solid var(--line-dark-soft); background: rgba(255, 255, 255, 0.03); }
+    .sim-kpi-val { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; color: #FFFFFF; margin-top: 4px; }
+    .sim-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .sim-table th { text-align: left; padding: 8px 10px; font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; color: var(--dark-muted); border-bottom: 1px solid var(--line-dark-soft); }
+    .sim-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-dark-soft); font-family: var(--font-mono); font-size: 11px; color: rgba(248, 250, 252, 0.86); }
+    .sim-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.05); }
+    .sim-pill.done { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.42); color: #FFFFFF; }
+
+    .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(5, 6, 8, 0.78); backdrop-filter: blur(10px); }
+    .modal.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: min(88vh, 820px);
+      overflow-y: auto;
+      background: rgba(12, 14, 18, 0.94);
+      backdrop-filter: blur(26px);
+      border: 1px solid var(--line-dark);
+      border-radius: 26px;
+      padding: 26px;
+      color: var(--dark-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 32px 72px rgba(0, 0, 0, 0.72);
+    }
+
+    .drop-zone { border: 1px dashed rgba(255, 255, 255, 0.26); border-radius: 14px; padding: 14px; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--dark-muted); transition: border-color 0.2s ease, background 0.2s ease; }
+    .drop-zone.dragover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-dark);
+      background: #050608;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      background: linear-gradient(135deg, rgba(24, 27, 34, 0.90), rgba(8, 10, 14, 0.86));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 16px 36px rgba(0, 0, 0, 0.5);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s var(--ease-spring);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 760px) {
+      .container { padding-inline: 20px; }
+      .hero { min-height: min(850px, 100svh); }
+      .hero-title { font-size: clamp(44px, 12vw, 76px); line-height: .98; }
+      .chapter-head-split { align-items: flex-start; }
+      .atlas-toolbar { align-items: stretch; }
+      .toolbar-left, .toolbar-right { width: 100%; }
+      .glass-search-wrap { max-width: none; flex-basis: 100%; }
+      .sys-card { padding: 19px; border-radius: 18px; }
+      .drawer-head, .drawer-tabs-wrap, .drawer-body, .drawer-foot { padding-left: 18px; padding-right: 18px; }
+      .sim-kpis { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-pill { padding: 5px 6px; }
+      .pill-right .hide-xs { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .nav-shell { padding-inline: 8px; }
+      .pill-brand { font-size: 10px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; width: min(100%, 290px); margin-inline: auto; }
+      .hero-ctas .glass-btn { justify-content: space-between; }
+      .modal { padding: 10px; }
+      .modal-dialog { padding: 18px; border-radius: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      #vortex-canvas { display: none; }
+      .glass-btn::before, .glass-btn::after { display: none; }
+      .sys-card.pre-reveal { opacity: 1; filter: none; transform: none; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Quick Editorial Preloader (dark grain + rotating circular ring) -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-grain"></div>
-    <div class="preloader-ring-wrap">
-      <svg class="preloader-ring" viewBox="0 0 260 260" width="260" height="260">
-        <defs>
-          <path id="preloaderCircle" d="M 130,130 m -108,0 a 108,108 0 1,1 216,0 a 108,108 0 1,1 -216,0" />
-        </defs>
-        <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-        <circle class="preloader-arc" id="preloader-arc" cx="130" cy="130" r="108" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="678.58" stroke-dashoffset="678.58" transform="rotate(-90 130 130)" />
-        <text fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="2.6">
-          <textPath href="#preloaderCircle" startOffset="8%">OPERATIONAL ATLAS</textPath>
-        </text>
-        <text fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="2.6">
-          <textPath href="#preloaderCircle" startOffset="58%">CONTROL TOWER</textPath>
-        </text>
-      </svg>
-      <div class="preloader-center">
-        <span class="preloader-pct" id="preloader-pct">0%</span>
-        <span class="preloader-sub">LOADING 41 SYSTEMS</span>
+  <!-- PERSISTENT FULL-VIEWPORT PARTICLE VORTEX CANVAS -->
+  <canvas id="vortex-canvas" aria-hidden="true"></canvas>
+
+  <!-- AUTO-INVERTING CENTERED FLOATING PILL HEADER -->
+  <div class="nav-shell">
+    <nav class="nav-pill" id="nav-pill" aria-label="Primary">
+      <div class="pill-left">
+        <button class="glass-btn glass-btn-dark glass-btn-sm menu-toggle" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-dropdown" data-invert-btn="true">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span></span>
+          <span id="menu-label">MENU</span>
+        </button>
+      </div>
+      <a href="#overview" class="pill-brand">
+        <svg class="spin-slow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+        </svg>
+        <span>CONTROL TOWER</span>
+      </a>
+      <div class="pill-right">
+        <button class="glass-btn glass-btn-dark glass-btn-sm" id="nav-json-btn" type="button" data-invert-btn="true">↗ JSON</button>
+        <a href="#contact" class="glass-btn glass-btn-dark glass-btn-sm hide-xs" data-invert-btn="true">Contact</a>
+      </div>
+    </nav>
+
+    <div class="nav-dropdown" id="nav-dropdown" aria-hidden="true">
+      <div class="dd-links">
+        <a href="#overview">Overview</a>
+        <a href="#systems">Systems Atlas</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="dd-foot">
+        <span>Anonymized Atlas</span>
+        <span>4-Layer Pipeline</span>
       </div>
     </div>
-    <button type="button" class="preloader-skip" id="preloader-skip">enter without wait</button>
   </div>
 
-  <!-- Minimal Editorial Header -->
-  <header class="topbar" id="topbar">
-    <div class="container topbar-inner">
-      <a href="#overview" class="brand" aria-label="Operational Atlas Home">
-        <span class="brand-disc" aria-hidden="true"></span>
-        <span class="brand-name" id="brand-name">Operational Atlas</span>
-        <span class="brand-count mono" id="live-counter-text">(41)</span>
-      </a>
+  <div class="page-layer">
+    <!-- CHAPTER 1 — DARK VORTEX HERO -->
+    <section class="hero" id="overview" data-theme="dark">
+      <div class="container hero-center" id="hero-copy">
+        <div class="hero-eyebrow-pill">
+          <span class="micro-sq" aria-hidden="true"></span>
+          <span>Anonymized Bottleneck &amp; Solution Atlas</span>
+        </div>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#overview" class="nav-link active">Overview</a>
-        <a href="#systems" class="nav-link">Selected Systems</a>
-        <a href="#architecture" class="nav-link">Architecture</a>
-        <a href="#process" class="nav-link">Process</a>
-      </nav>
+        <h1 class="hero-title">
+          <span class="hero-line">
+            <span>Every recurring</span>
+            <span class="inline-icon" id="hero-icon-a" aria-hidden="true">
+              <svg class="active" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/></svg>
+            </span>
+          </span>
+          <span class="hero-line">
+            <span>bottleneck,</span>
+            <span class="inline-icon" id="hero-icon-b" aria-hidden="true">
+              <svg class="active" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+            </span>
+            <span>unified in one tower.</span>
+          </span>
+        </h1>
 
-      <div class="topbar-actions">
-        <a href="#contact" class="btn btn-dark btn-sm">Contact</a>
+        <p class="hero-sub">Mapping recurring logistics, commerce, and compliance/SaaS exceptions into repeatable 4-layer systems—rules before prompts, zero company names, zero invented KPIs.</p>
+
+        <div class="hero-ctas">
+          <a href="#systems" class="glass-btn glass-btn-dark-primary glass-btn-lg glass-btn-orb">
+            <span>Explore Systems</span>
+            <span class="glass-orb" aria-hidden="true">→</span>
+          </a>
+          <a href="#architecture" class="glass-btn glass-btn-dark glass-btn-lg glass-btn-orb">
+            <span>Inspect Architecture</span>
+            <span class="glass-orb" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-foot">
+        <button class="glass-btn glass-btn-dark glass-btn-sm" id="hero-atlas-pill" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="hero-pill-text">LIVE ATLAS / 41 SYSTEMS · LOAD JSON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 — PURE WHITE EDITORIAL SYSTEMS ATLAS -->
+    <section class="white-sheet" id="systems" data-theme="light">
+      <div class="container">
+        <div class="chapter-head-split">
+          <div>
+            <span class="eyebrow" style="margin-bottom:14px;"><span class="micro-sq"></span><span>Selected Blueprints</span></span>
+            <h2 class="display-light">Systems Atlas</h2>
+            <p class="mono" id="atlas-counter" style="font-size:11px;color:var(--ink-faint);margin-top:10px;">Showing 41 of 41 systems</p>
+          </div>
+          <p class="atlas-note">All 41 records are anonymized operational blueprints synthesized from real prototypes — zero brand names, zero external links exposed. Swap or extend datasets anytime with <strong>Load JSON</strong>.</p>
+        </div>
+
+        <!-- Frosted Light-Glass Toolbar -->
+        <div class="atlas-toolbar">
+          <div class="toolbar-left">
+            <div class="glass-search-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="search-input" class="glass-search-input" type="text" placeholder="Search domain, bottleneck, stack..." />
+              <button class="glass-btn glass-btn-light glass-icon-btn-sm search-clear hidden" id="search-clear" type="button" aria-label="Clear search">×</button>
+            </div>
+
+            <div class="glass-segmented light" id="cluster-seg" role="tablist" aria-label="Filter by cluster">
+              <div class="glass-seg-thumb" id="cluster-thumb"></div>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="glass-segmented light" id="view-seg" role="tablist" aria-label="Switch view">
+              <div class="glass-seg-thumb" id="view-thumb"></div>
+              <button class="glass-seg-item active" data-view="grid" type="button">Grid</button>
+              <button class="glass-seg-item" data-view="matrix" type="button">Matrix</button>
+            </div>
+
+            <button class="glass-btn glass-btn-light glass-btn-sm hidden" id="reset-filters-btn" type="button">Reset</button>
+            <button class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb" id="open-json-btn" type="button">
+              <span>Load JSON</span>
+              <span class="glass-orb" aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Grid View -->
+        <div class="systems-grid" id="systems-grid"></div>
+
+        <!-- Matrix Table View -->
+        <div class="matrix-shell hidden" id="matrix-shell">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Index</th>
+                <th>Domain / System</th>
+                <th>Cluster</th>
+                <th>Bottleneck</th>
+                <th>Resolution</th>
+                <th>Stack</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEAMLESS MARQUEE RIBBON -->
+    <div class="marquee-ribbon" aria-hidden="true" data-theme="dark">
+      <div class="marquee-track">
+        <span>DETECTION</span><span>·</span>
+        <span>TRIAGE</span><span>·</span>
+        <span>REASONING</span><span>·</span>
+        <span>RESOLUTION</span><span>·</span>
+        <span>NO FAKE KPIS</span><span>·</span>
+        <span>ANONYMIZED ATLAS</span><span>·</span>
+        <span>DETECTION</span><span>·</span>
+        <span>TRIAGE</span><span>·</span>
+        <span>REASONING</span><span>·</span>
+        <span>RESOLUTION</span><span>·</span>
+        <span>NO FAKE KPIS</span><span>·</span>
+        <span>ANONYMIZED ATLAS</span><span>·</span>
       </div>
     </div>
-  </header>
 
-  <main>
-    <!-- Hero Section — Editorial Monochrome + Spinning Disc Emblem -->
-    <section class="hero-section" id="overview">
+    <!-- CHAPTER 3 — DARK VORTEX INTERACTIVE ARCHITECTURE DECK -->
+    <section class="dark-section" id="architecture" data-theme="dark">
       <div class="container">
-        <div class="hero-top-meta">
-          <div class="meta-chip mono">
-            <span class="status-dot"></span>
-            <span id="hero-badge">Anonymized Bottleneck Atlas · 2026</span>
-          </div>
-          <div class="barcode-strip" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <span class="mono muted-ink">NO COMPANY NAMES · ZERO FAKE KPIS</span>
-        </div>
+        <span class="eyebrow" style="color:rgba(248,250,252,0.68);"><span class="micro-sq"></span><span>4-Layer Pipeline</span></span>
+        <h2 class="display-dark" style="margin-top:14px;max-width:740px;">Deterministic rules first. AI constrained to reasoning.</h2>
 
-        <div class="hero-grid">
-          <div class="hero-left">
-            <h1 class="hero-title" id="hero-headline">
-              We turn messy<br />
-              operational bottlenecks<br />
-              <span class="hero-title-muted">into repeatable systems.</span>
-            </h1>
+        <div class="arch-split">
+          <div class="layer-stack-list" id="layer-stack-list"></div>
 
-            <p class="hero-sub" id="hero-subheadline">
-              41 anonymized workflows distilled from real operations — spanning manual spreadsheets,
-              silent SLA breaches, fake delivery scans, delayed refunds, and compliance friction —
-              unified into one clean 4-layer playbook.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#systems" class="btn btn-dark">
-                <span>View Selected Systems</span>
-                <span aria-hidden="true">↘</span>
-              </a>
-              <a href="#architecture" class="btn btn-outline">
-                <span>Inspect 4-Layer Stack</span>
-              </a>
-              <span class="hand-note" aria-hidden="true">zero brand names inside ↗</span>
-            </div>
-          </div>
-
-          <div class="hero-right">
-            <div class="disc-stage">
-              <div class="disc-hud-top mono">
-                <span>TOPOLOGY // CLUSTER INDEX</span>
-                <span id="topology-mode-badge">3D LIVE</span>
-              </div>
-              <div id="topology-canvas-host" class="topology-canvas-host" role="img" aria-label="Interactive monochrome cluster topology"></div>
-              <div class="disc-hud-bottom">
-                <div class="cluster-legend" id="cluster-legend"></div>
-                <span class="mono disc-hint">click node to filter</span>
+          <div class="iso-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <span class="mono" style="font-size:10.5px;color:var(--dark-muted);letter-spacing:0.08em;">DRAG TO TILT · CLICK PLANE</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="glass-btn glass-btn-dark glass-btn-sm glass-btn-orb" id="arch-explode-btn" type="button">
+                  <span id="arch-explode-label">Explode Layers</span>
+                  <span class="glass-orb" aria-hidden="true">↕</span>
+                </button>
+                <button class="glass-btn glass-btn-dark glass-icon-btn-sm" id="arch-reset-btn" type="button" title="Reset 3D view" aria-label="Reset 3D view">↺</button>
               </div>
             </div>
+
+            <div class="iso-stage" id="arch-iso-stage">
+              <div class="iso-stack" id="arch-iso-stack"></div>
+            </div>
+
+            <div class="d-card" id="arch-active-detail"></div>
           </div>
         </div>
-
-        <!-- Crisp Editorial Index Strip -->
-        <div class="index-strip" id="telemetry-strip" aria-label="System index summary"></div>
       </div>
     </section>
 
-    <!-- Selected Systems — Editorial Hairline Showcase -->
-    <section class="section systems-section" id="systems">
+    <!-- CHAPTER 4 — DARK VORTEX METHODOLOGY -->
+    <section class="dark-section" id="methodology" data-theme="dark" style="padding-top:20px;">
       <div class="container">
-        <div class="section-head">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;">
           <div>
-            <span class="section-kicker mono">selected systems</span>
-            <h2 class="section-title">Every recurring bottleneck,<br />structured and anonymized.</h2>
+            <span class="eyebrow" style="color:rgba(248,250,252,0.68);"><span class="micro-sq"></span><span>Execution Blueprint</span></span>
+            <h2 class="display-dark" style="margin-top:14px;">Four disciplined phases.</h2>
           </div>
-          <div class="section-head-right">
-            <p class="section-desc">
-              Filter by operational cluster or runtime, switch between editorial cards and a compact index matrix, or click any case to launch its built-in <strong>anonymized interactive preview</strong>.
-            </p>
-            <div class="results-count mono" id="results-summary">41 / 41 systems</div>
-          </div>
-        </div>
-
-        <!-- Control Bar -->
-        <div class="control-bar">
-          <div class="control-top">
-            <div class="search-wrap">
-              <span class="search-prefix mono" aria-hidden="true">/</span>
-              <input
-                type="search"
-                id="search-input"
-                class="search-input"
-                placeholder="Search bottlenecks, signals, solutions, or stack..."
-                aria-label="Search systems"
-                autocomplete="off"
-              />
-              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
-            </div>
-
-            <div class="view-switcher" role="group" aria-label="View mode">
-              <button type="button" class="view-btn active" id="view-grid-btn" data-view="grid" aria-pressed="true">Cards</button>
-              <button type="button" class="view-btn" id="view-matrix-btn" data-view="matrix" aria-pressed="false">Index</button>
-            </div>
-          </div>
-
-          <div class="control-filters">
-            <div class="filter-group">
-              <span class="filter-label mono">cluster</span>
-              <div class="pill-row" id="category-pills" role="group" aria-label="Filter by cluster"></div>
-            </div>
-            <div class="filter-group">
-              <span class="filter-label mono">runtime</span>
-              <div class="pill-row" id="host-pills" role="group" aria-label="Filter by runtime"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Editorial Card Grid -->
-        <div class="cards-grid" id="cards-grid" aria-live="polite"></div>
-
-        <!-- Compact Index Table View -->
-        <div class="matrix-shell" id="matrix-shell" hidden>
-          <div class="mobile-scroll-hint mono">scroll horizontally →</div>
-          <div class="table-wrap">
-            <table class="matrix-table">
-              <thead>
-                <tr>
-                  <th>No.</th>
-                  <th>Domain / System</th>
-                  <th>Cluster</th>
-                  <th>Problem Bottleneck</th>
-                  <th>Resolution</th>
-                  <th>Stack</th>
-                  <th class="col-action">Case</th>
-                </tr>
-              </thead>
-              <tbody id="matrix-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Empty State -->
-        <div class="empty-state" id="empty-state" hidden>
-          <p class="empty-title">No systems match those filters.</p>
-          <p class="empty-sub">Clear your search or reset cluster/runtime filters to see all 41 anonymized cases.</p>
-          <button type="button" class="btn btn-outline btn-sm" id="reset-filters-btn">Reset Filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Matte Obsidian Contrast Band — 3D Isometric Reference Architecture -->
-    <section class="dark-band" id="architecture">
-      <div class="dark-band-grain" aria-hidden="true"></div>
-      <div class="container">
-        <div class="section-head dark-head">
-          <div>
-            <span class="section-kicker mono dark-kicker">reference architecture</span>
-            <h2 class="section-title dark-title">One 4-layer stack behind<br />every single solution.</h2>
-          </div>
-          <div class="section-head-right">
-            <p class="section-desc dark-desc">
-              Every prototype separates raw signal capture, deterministic rules, AI assistance, and closed-loop actions — so teams always know <em>why</em> an alert fired.
-            </p>
-            <button type="button" class="btn btn-light btn-sm" id="overview-explode-btn">Collapse Stack</button>
-          </div>
-        </div>
-
-        <div class="arch-grid">
-          <div class="arch-stage">
-            <div class="arch-stage-top mono">
-              <span>INTERACTIVE ISOMETRIC STACK</span>
-              <span>DRAG TO ROTATE</span>
-            </div>
-            <div id="overview-isometric-host" class="iso-host"></div>
-            <div class="arch-stage-bottom mono">
-              <span>CLICK ANY PLANE TO INSPECT LAYER</span>
-            </div>
-          </div>
-
-          <div class="arch-detail" id="overview-arch-details"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Process / Methodology Section (Editorial Hairline Columns) -->
-    <section class="section process-section" id="process">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker mono">how we proceed</span>
-            <h2 class="section-title">From silent friction<br />to closed-loop control.</h2>
-          </div>
-          <div class="section-head-right">
-            <p class="section-desc">
-              Four repeatable stages applied across every domain — turning messy operational habits into auditable software.
-            </p>
-            <span class="hand-note" aria-hidden="true">built for real ops teams</span>
-          </div>
-        </div>
-
-        <div class="timeline-track" aria-hidden="true">
-          <div class="timeline-progress" id="timeline-progress"></div>
-        </div>
-
-        <div class="process-grid" id="methodology-grid"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Editorial Footer -->
-  <footer class="footer" id="contact">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <span class="section-kicker mono">get in touch</span>
-          <h2 class="footer-headline">
-            Have an operational<br />
-            <span class="hero-title-muted">bottleneck to untangle?</span>
-          </h2>
-          <p class="footer-note">
-            Every system in this atlas is strictly anonymized. Original branded walkthroughs are available privately on request.
-          </p>
-        </div>
-
-        <div class="footer-cta-col">
-          <button type="button" class="btn btn-dark" id="copy-email-btn">
-            <span id="copy-email-label">Copy Email</span>
-            <span aria-hidden="true">↗</span>
+          <button class="glass-btn glass-btn-dark glass-btn-orb" id="open-sample-btn" type="button">
+            <span>Open Sample Inspector</span>
+            <span class="glass-orb" aria-hidden="true">→</span>
           </button>
-          <span class="hand-note" id="footer-owner-role">Operations Systems &amp; Applied AI</span>
-          <div class="social-row" id="footer-social-links"></div>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-num">01 / SIGNAL MINING</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;">Recurring Friction</h3>
+            <p style="font-size:13.5px;color:var(--dark-muted);">Isolate repeated SLA slips, dispute queues, and manual triage bottlenecks before building.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-num">02 / DATA &amp; RULES</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;">Deterministic Layer</h3>
+            <p style="font-size:13.5px;color:var(--dark-muted);">Normalize CSV exports and run exact threshold checks and aging clocks without LLM guesswork.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-num">03 / GENAI TRIAGE</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;">Constrained Reasoning</h3>
+            <p style="font-size:13.5px;color:var(--dark-muted);">Use AI strictly for classification, policy cross-checks, and structured escalation drafts.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-num">04 / PILOT DEPLOYMENT</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;">Human Approval Gate</h3>
+            <p style="font-size:13.5px;color:var(--dark-muted);">Deliver auditable queues labeled honestly as Pilot Ready until verified by live telemetry.</p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Tech Ticker -->
-      <div class="ticker-wrap" aria-label="Core technologies">
-        <div class="ticker-track" id="tech-ticker-track"></div>
-      </div>
-
-      <div class="footer-bottom mono">
-        <span id="footer-owner-name">Operational Atlas</span>
-        <span id="footer-count-note">41 anonymized systems · zero brand leaks</span>
-        <span>2026</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Full-Height Editorial Case-Study Inspector Drawer -->
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside
-    class="inspector-drawer"
-    id="inspector-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="drawer-title"
-    hidden
-  >
-    <div class="drawer-header">
-      <div class="drawer-title-group">
-        <div class="drawer-meta-row mono">
-          <span class="drawer-index" id="drawer-index-label">(01)</span>
-          <span class="drawer-cat" id="drawer-cat-pill">Cluster</span>
-          <span class="drawer-host" id="drawer-host-label">Runtime</span>
+    <!-- CHAPTER 5 — DARK VORTEX FROSTED GLASS FAQ -->
+    <section class="dark-section" id="faq" data-theme="dark" style="padding-top:20px;padding-bottom:clamp(96px, 11vw, 152px);">
+      <div class="container faq-wrap">
+        <div style="text-align:center;">
+          <span class="eyebrow" style="color:rgba(248,250,252,0.68);"><span class="micro-sq"></span><span>FAQ</span></span>
+          <h2 class="display-dark" style="margin-top:12px;">Common questions.</h2>
         </div>
-        <h2 class="drawer-title" id="drawer-title">System Title</h2>
-        <p class="drawer-domain mono" id="drawer-domain">Anonymized Domain</p>
+
+        <div class="faq-list" id="faq-list"></div>
+
+        <div style="text-align:center;margin-top:24px;">
+          <button class="glass-btn glass-btn-dark glass-btn-sm" id="faq-toggle-btn" type="button">Show More</button>
+        </div>
       </div>
-      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Close case inspector">close &times;</button>
+    </section>
+
+    <!-- CHAPTER 6 — PURE WHITE FINALE & 3D SPINNING COIN FOOTER -->
+    <footer class="white-finale" id="contact" data-theme="light">
+      <div class="container finale-center">
+        <h2 class="finale-title">Built for clarity.<br/>Shipped as systems.</h2>
+        <p class="finale-sub">Copy the contact email to discuss an operations audit, or load your own JSON dataset directly in the browser.</p>
+
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <button class="glass-btn glass-btn-light glass-btn-lg glass-btn-orb cta-card-btn" id="copy-email-cta" type="button">
+            <span class="cta-card-text">
+              <span class="cta-card-title">Copy Contact Email</span>
+              <span class="cta-card-sub" id="email-readout">avinashgiriofficial363@gmail.com</span>
+            </span>
+            <span class="glass-orb" aria-hidden="true">→</span>
+          </button>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+            <button class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb" id="footer-load-json" type="button">
+              <span>Load Full JSON</span>
+              <span class="glass-orb" aria-hidden="true">↑</span>
+            </button>
+            <a href="#overview" class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb">
+              <span>Back to Top</span>
+              <span class="glass-orb" aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="coin-wrap">
+            <button class="coin" id="coin-3d" type="button" aria-label="Spin 3D metallic Control Tower coin">
+              <span class="coin-face front">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0B0D11" stroke-width="1.8">
+                  <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                </svg>
+              </span>
+              <span class="coin-face back">
+                <span class="mono" style="font-size:12px;font-weight:700;color:#0B0D11;letter-spacing:0.1em;">OCT</span>
+              </span>
+            </button>
+            <div class="coin-shadow" id="coin-shadow"></div>
+            <div class="coin-caption">
+              <svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="#525866" stroke-width="1.2">
+                <path d="M58 6 C40 4, 24 14, 10 34" stroke-linecap="round"/>
+                <path d="M9 26 L10 34 L18 32" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Click to spin it again!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiss-footer">
+          <div class="footer-links">
+            <a href="#overview">Overview</a>
+            <a href="#systems">Atlas</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#methodology">Methodology</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+            <button class="glass-btn glass-btn-light glass-btn-sm" id="footer-dl-template" type="button">Schema JSON</button>
+            <span class="mono" style="font-size:10.5px;color:var(--ink-faint);">Operational Control Tower · Anonymized Atlas</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CASE-STUDY INSPECTOR DRAWER -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <div class="mono" style="font-size:10.5px;color:var(--dark-muted);" id="drawer-meta"></div>
+        <h2 id="drawer-title" style="font-family:var(--font-display);font-size:1.42rem;font-weight:600;letter-spacing:-0.03em;margin-top:4px;"></h2>
+      </div>
+      <button class="glass-btn glass-btn-dark glass-icon-btn" id="drawer-close" type="button" aria-label="Close inspector">×</button>
     </div>
 
-    <div class="drawer-tabs" role="tablist" aria-label="Case study views">
-      <div class="drawer-tab-indicator" id="drawer-tab-indicator" aria-hidden="true"></div>
-      <button type="button" role="tab" class="drawer-tab active" data-tab="problem" aria-selected="true">Problem</button>
-      <button type="button" role="tab" class="drawer-tab" data-tab="steps" aria-selected="false">Process</button>
-      <button type="button" role="tab" class="drawer-tab" data-tab="architecture" aria-selected="false">3D Stack</button>
-      <button type="button" role="tab" class="drawer-tab" data-tab="preview" aria-selected="false">Live Preview</button>
+    <div class="drawer-tabs-wrap">
+      <div class="glass-segmented dark" id="drawer-seg" role="tablist" aria-label="Inspector sections">
+        <div class="glass-seg-thumb" id="drawer-thumb"></div>
+        <button class="glass-seg-item active" data-tab="problem" type="button">Problem</button>
+        <button class="glass-seg-item" data-tab="steps" type="button">How We Proceeded</button>
+        <button class="glass-seg-item" data-tab="arch" type="button">3D Architecture</button>
+        <button class="glass-seg-item" data-tab="preview" type="button">Live Preview</button>
+      </div>
     </div>
 
     <div class="drawer-body" id="drawer-body"></div>
 
-    <div class="drawer-footer">
-      <div class="drawer-footer-stack" id="drawer-footer-stack"></div>
-      <div class="drawer-footer-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="drawer-prev-btn">← Prev</button>
-        <button type="button" class="btn btn-dark btn-sm" id="drawer-next-btn">Next →</button>
-      </div>
+    <div class="drawer-foot">
+      <button class="glass-btn glass-btn-dark glass-btn-sm" id="drawer-prev" type="button">← Prev</button>
+      <span class="mono" style="font-size:10px;color:var(--dark-muted);" id="drawer-count"></span>
+      <button class="glass-btn glass-btn-dark glass-btn-sm" id="drawer-next" type="button">Next →</button>
     </div>
   </aside>
 
-  <!-- Data Layer -->
+  <!-- LOAD JSON MODAL -->
+  <div class="modal" id="json-modal" role="dialog" aria-modal="true" aria-label="Load JSON Dataset">
+    <div class="modal-dialog">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:600;">Load System JSON Dataset</h3>
+        <button class="glass-btn glass-btn-dark glass-icon-btn-sm" id="json-close" type="button" aria-label="Cancel">×</button>
+      </div>
+
+      <div class="drop-zone" id="drop-zone">
+        Drag &amp; drop a <code>.json</code> file here, or choose below:
+        <div style="margin-top:8px;">
+          <input type="file" id="json-file" accept=".json,application/json" style="font-family:var(--font-mono);font-size:11px;color:var(--dark-ink);" />
+        </div>
+      </div>
+
+      <textarea class="modal-textarea" id="json-textarea" placeholder='Paste an array of SystemRecord objects or { "systems": [...] }'></textarea>
+      <span class="mono" id="json-error" style="font-size:11px;color:var(--accent);"></span>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="glass-btn glass-btn-dark glass-btn-sm" id="json-dl-template" type="button">Download Template</button>
+          <button class="glass-btn glass-btn-dark glass-btn-sm" id="json-restore" type="button">Restore Default 41</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="glass-btn glass-btn-dark glass-btn-sm" id="json-cancel" type="button">Cancel</button>
+          <button class="glass-btn glass-btn-dark-primary glass-btn-sm" id="json-apply" type="button">Apply Dataset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FROSTED GLASS TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Real Anonymized 41-System Workspace Dataset -->
   <script src="./src/data/prototypes.js"></script>
-  <!-- Optional Three.js CDN with clean monochrome SVG fallback -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
-  <!-- 3D Engines -->
-  <script src="./topology3d.js" defer></script>
-  <script src="./isometric3d.js" defer></script>
-  <!-- App Logic -->
-  <script src="./app.js" defer></script>
+
+  <script>
+    // =====================================================================
+    // 1. HYDRATE ALL 41 ANONYMIZED WORKSPACE RECORDS (ZERO COMPANY NAMES)
+    // =====================================================================
+    const CONTACT_EMAIL = "avinashgiriofficial363@gmail.com";
+    const STORAGE_KEY = "oct_vortex_records_v2";
+
+    function shortCluster(cat) {
+      if (!cat) return "Operations";
+      if (cat.startsWith("Logistics")) return "Logistics";
+      if (cat.startsWith("Commerce")) return "Commerce";
+      if (cat.startsWith("Fintech")) return "Compliance & SaaS";
+      return cat;
+    }
+
+    function normalizeRecord(r, i) {
+      return {
+        index: String(r.index || i + 1).padStart(2, "0"),
+        systemTitle: r.systemTitle || r.title || r.name || `System ${i + 1}`,
+        cluster: r.cluster || shortCluster(r.category),
+        domain: r.name || "",
+        status: r.status === "pilot" ? "Pilot Ready" : (r.status || "Pilot Ready"),
+        impactLabel: r.impactLabel || (r.problem && r.problem.impactLabel) || "Pilot Ready / Pending Validation",
+        liveUrl: "", // Intentionally blank to prevent leaking company names/brands
+        stack: Array.isArray(r.stack) ? r.stack : ["Python", "GenAI"],
+        problem: typeof r.problem === "string" ? r.problem : ((r.problem && r.problem.summary) || r.bottleneck || "Operational bottleneck."),
+        resolution: typeof r.resolution === "string" ? r.resolution : ((r.resolution && r.resolution.summary) || r.solution || "Structured 4-layer system."),
+        signals: r.signals || (r.problem && r.problem.signals) || ["Exception spike", "SLA drift"],
+        steps: r.steps,
+        architecture: r.architecture
+      };
+    }
+
+    const DEFAULT_RECORDS = (window.CONTROL_TOWER_DATA && Array.isArray(window.CONTROL_TOWER_DATA.systems))
+      ? window.CONTROL_TOWER_DATA.systems.map(normalizeRecord)
+      : [];
+
+    const ARCH_LAYERS = [
+      { id: "ingestion", num: "01", title: "Ingestion Layer", desc: "Normalizes CSV exports, webhook logs, and ticket queues into a clean validated schema.", items: ["Shipment & ticket CSV exports", "Webhook status streams", "Timestamp normalization", "Null-safe schema validation"] },
+      { id: "rulesEngine", num: "02", title: "Analytics & Rules", desc: "Executes deterministic threshold checks, variance deltas, and SLA countdown clocks.", items: ["Weight / invoice delta checks", "Aging SLA countdown timers", "Mandatory field gate checks", "Urgency priority scoring"] },
+      { id: "aiLayer", num: "03", title: "GenAI Reasoning", desc: "Constrained to classification, RAG policy lookup, and structured draft synthesis.", items: ["RAG checklist cross-check", "Complaint intent tagging", "Evidence-backed draft packets", "Plain-language summaries"] },
+      { id: "actionLayer", num: "04", title: "Action & Resolution", desc: "Surfaces auditable review queues and exportable claim packets with human approval.", items: ["Prioritized exception queue", "Audit JSON export", "Human-in-the-loop gate", "Honest Pilot Ready status"] }
+    ];
+
+    const FAQ_ITEMS = [
+      { q: "How does the anonymized atlas work?", a: "All 41 records model real recurring operational bottlenecks and their 4-layer resolution blueprints without exposing client names, internal URLs, or proprietary data." },
+      { q: "How are original prototypes previewed without leaking company names?", a: "Inside each case drawer's Live Preview tab, a built-in synthetic triage simulator demonstrates the workflow using generic IDs (LANE-1042, ORD-1059, CASE-1076) and zero external links." },
+      { q: "How do I load or replace the JSON dataset?", a: "Click any 'Load JSON' glass button to drag-and-drop a .json file or paste an array of SystemRecord objects (or { systems: [...] }). Changes persist in localStorage." },
+      { q: "Why are no dollar savings or percentages shown?", a: "To maintain complete credibility, unverified metrics are never invented. Every record displays 'Pilot Ready / Pending Validation' until verified with real telemetry." },
+      { q: "What stack powers the 4-layer architecture?", a: "Python/FastAPI or lightweight static ingestion pipelines, deterministic rules and aging clocks in Layer 02, constrained LLM/RAG drafting in Layer 03, and clean review dashboards in Layer 04." },
+      { q: "How should I use this deck during walkthroughs?", a: "Filter by cluster or switch to Matrix view to compare bottlenecks side-by-side, then open any card's 3D Architecture tab to walk stakeholders through the 4-layer data flow." }
+    ];
+
+    // =====================================================================
+    // 2. STATE & HELPERS
+    // =====================================================================
+    const loadStored = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return null;
+    };
+
+    const stored = loadStored();
+    const state = {
+      records: stored || [...DEFAULT_RECORDS],
+      isCustom: Boolean(stored),
+      cluster: "All",
+      search: "",
+      view: "grid",
+      archActive: 0,
+      archExploded: false,
+      faqExpanded: false,
+      drawerIdx: 0,
+      drawerTab: "problem",
+      drawerPlane: 0,
+      drawerExploded: true,
+      simResolved: false
+    };
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg || "Copied to clipboard")).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(successMsg || "Copied to clipboard");
+    }
+
+    function downloadSchemaTemplate() {
+      const sample = JSON.stringify(DEFAULT_RECORDS.slice(0, 2), null, 2);
+      const blob = new Blob([sample], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "control-tower-schema-template.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Schema template downloaded");
+    }
+
+    // Optical pointer highlight tracking for .glass-btn
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+      document.addEventListener("pointermove", e => {
+        const btn = e.target.closest(".glass-btn");
+        if (!btn) return;
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        btn.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }, { passive: true });
+    }
+
+    function updateSegThumb(containerId, thumbId) {
+      const container = document.getElementById(containerId);
+      const thumb = document.getElementById(thumbId);
+      if (!container || !thumb) return;
+      const active = container.querySelector(".glass-seg-item.active");
+      if (!active) return;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+    }
+
+    // =====================================================================
+    // 3. PERSISTENT PARTICLE VORTEX CANVAS
+    // =====================================================================
+    (function initVortex() {
+      const canvas = document.getElementById("vortex-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+      let mx = 0, my = 0, tmx = 0, tmy = 0;
+
+      const count = 420;
+      const pts = Array.from({ length: count }, () => {
+        const r = 0.05 + Math.pow(Math.random(), 0.72) * 0.96;
+        return {
+          r,
+          a: Math.random() * Math.PI * 2,
+          spd: (0.0006 + (1 - r) * 0.0020) * (Math.random() > 0.1 ? 1 : -1),
+          sz: 0.7 + Math.random() * 1.3,
+          al: 0.14 + Math.random() * 0.56,
+          arc: 0.03 + Math.random() * 0.14
+        };
+      });
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", e => {
+        tmx = (e.clientX / w - 0.5) * 32;
+        tmy = (e.clientY / h - 0.5) * 20;
+      }, { passive: true });
+
+      resize();
+
+      function frame() {
+        if (!document.hidden) {
+          ctx.fillStyle = "#050608";
+          ctx.fillRect(0, 0, w, h);
+
+          mx += (tmx - mx) * 0.06;
+          my += (tmy - my) * 0.06;
+
+          const cx = w * 0.5 + mx;
+          const cy = h * 0.48 + my;
+          const maxRx = Math.max(w, 680) * 0.62;
+          const maxRy = maxRx * 0.34;
+
+          const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxRx * 0.34);
+          glow.addColorStop(0, "rgba(255,255,255,0.16)");
+          glow.addColorStop(0.5, "rgba(186,200,224,0.04)");
+          glow.addColorStop(1, "transparent");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.lineCap = "round";
+          for (let i = 0; i < count; i++) {
+            const p = pts[i];
+            if (!reduceMotion) p.a += p.spd;
+            const rx = p.r * maxRx;
+            const ry = p.r * maxRy;
+
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rx, ry, -0.14, p.a, p.a + p.arc);
+            ctx.strokeStyle = `rgba(226,232,240,${p.al * 0.45})`;
+            ctx.lineWidth = p.sz * 0.68;
+            ctx.stroke();
+
+            const x = cx + Math.cos(p.a) * rx;
+            const y = cy + Math.sin(p.a) * ry;
+            ctx.fillStyle = `rgba(255,255,255,${p.al})`;
+            ctx.fillRect(x, y, p.sz, p.sz);
+          }
+        }
+        if (!reduceMotion) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // =====================================================================
+    // 4. AUTO-INVERTING PILL HEADER + DROPDOWN + HERO ICONS
+    // =====================================================================
+    const navPill = document.getElementById("nav-pill");
+    const navDropdown = document.getElementById("nav-dropdown");
+    const menuBtn = document.getElementById("menu-btn");
+    const menuLabel = document.getElementById("menu-label");
+
+    function setMenuOpen(open) {
+      menuBtn.setAttribute("aria-expanded", String(open));
+      navDropdown.classList.toggle("open", open);
+      navDropdown.setAttribute("aria-hidden", String(!open));
+      menuLabel.textContent = open ? "CLOSE" : "MENU";
+    }
+
+    menuBtn.addEventListener("click", () => setMenuOpen(menuBtn.getAttribute("aria-expanded") !== "true"));
+    navDropdown.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenuOpen(false)));
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".nav-shell")) setMenuOpen(false);
+    });
+
+    function updateHeaderTheme() {
+      const y = 44;
+      let theme = "dark";
+      document.querySelectorAll("[data-theme]").forEach(sec => {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= y && r.bottom >= y) theme = sec.dataset.theme;
+      });
+      const isLight = theme === "light";
+      navPill.classList.toggle("light", isLight);
+      navDropdown.classList.toggle("light", isLight);
+      document.querySelectorAll("[data-invert-btn='true']").forEach(btn => {
+        btn.classList.toggle("glass-btn-light", isLight);
+        btn.classList.toggle("glass-btn-dark", !isLight);
+      });
+    }
+    window.addEventListener("scroll", updateHeaderTheme, { passive: true });
+    updateHeaderTheme();
+
+    if (!reduceMotion) {
+      const cycle = (id, delay) => {
+        const icons = document.querySelectorAll(`#${id} svg`);
+        let i = 0;
+        setTimeout(() => setInterval(() => {
+          icons[i].classList.remove("active");
+          i = (i + 1) % icons.length;
+          icons[i].classList.add("active");
+        }, 2800), delay);
+      };
+      cycle("hero-icon-a", 0);
+      cycle("hero-icon-b", 1400);
+    }
+
+    // =====================================================================
+    // 5. SYSTEMS ATLAS (FILTERS, SLIDING THUMBS, GRID & MATRIX)
+    // =====================================================================
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return state.records.filter(r => {
+        if (state.cluster !== "All" && r.cluster !== state.cluster) return false;
+        if (!q) return true;
+        return `${r.index} ${r.domain || ""} ${r.systemTitle} ${r.cluster} ${r.problem} ${r.resolution} ${(r.stack || []).join(" ")}`.toLowerCase().includes(q);
+      });
+    }
+
+    function renderClusterPills() {
+      const seg = document.getElementById("cluster-seg");
+      const clusters = ["All", ...new Set(state.records.map(r => r.cluster))];
+      seg.innerHTML = `<div class="glass-seg-thumb" id="cluster-thumb"></div>` +
+        clusters.map(c => `<button class="glass-seg-item ${state.cluster === c ? "active" : ""}" data-cluster="${esc(c)}" type="button">${esc(c)}</button>`).join("");
+
+      seg.querySelectorAll(".glass-seg-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.cluster = btn.dataset.cluster;
+          seg.querySelectorAll(".glass-seg-item").forEach(b => b.classList.toggle("active", b === btn));
+          updateSegThumb("cluster-seg", "cluster-thumb");
+          renderAtlas();
+        });
+      });
+      requestAnimationFrame(() => updateSegThumb("cluster-seg", "cluster-thumb"));
+    }
+
+    function renderAtlas() {
+      const list = getFiltered();
+      const total = state.records.length;
+      document.getElementById("atlas-counter").textContent = `Showing ${list.length} of ${total} systems`;
+      document.getElementById("hero-pill-text").textContent = `LIVE ATLAS / ${total} SYSTEMS · LOAD JSON`;
+
+      const hasFilter = state.cluster !== "All" || state.search.trim().length > 0;
+      document.getElementById("reset-filters-btn").classList.toggle("hidden", !hasFilter);
+      document.getElementById("search-clear").classList.toggle("hidden", !state.search);
+
+      const grid = document.getElementById("systems-grid");
+      const matrix = document.getElementById("matrix-shell");
+      const tbody = document.getElementById("matrix-tbody");
+
+      grid.classList.toggle("hidden", state.view !== "grid");
+      matrix.classList.toggle("hidden", state.view !== "matrix");
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:48px;text-align:center;color:var(--ink-muted);border:1px solid var(--line-light);border-radius:20px;">No systems match your current search or cluster filter.</div>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;">No systems match your current filter.</td></tr>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const realIdx = state.records.indexOf(item);
+        return `
+          <article class="sys-card pre-reveal">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="sys-card-top">
+                <span>(${esc(item.index)}) · ${esc(item.cluster)}</span>
+                <span class="status-pill"><span class="micro-sq" style="width:4px;height:4px;"></span>${esc(item.status || "Pilot Ready")}</span>
+              </div>
+              <h3 class="sys-title">${esc(item.systemTitle)}</h3>
+              <p class="sys-line"><strong>Problem:</strong> ${esc(item.problem)}</p>
+              <p class="sys-line"><strong>Resolution:</strong> ${esc(item.resolution)}</p>
+              <div class="tag-row">${(item.stack || []).slice(0, 3).map(t => `<span class="mono-tag">${esc(t)}</span>`).join("")}</div>
+            </div>
+            <div class="sys-actions">
+              <button class="glass-btn glass-btn-light-primary glass-btn-sm glass-btn-orb" data-open="${realIdx}" data-tab="problem" type="button">
+                <span>Inspect Case</span><span class="glass-orb" aria-hidden="true">→</span>
+              </button>
+              <button class="glass-btn glass-btn-light glass-btn-sm glass-btn-orb" data-open="${realIdx}" data-tab="arch" type="button">
+                <span>3D Stack</span><span class="glass-orb" aria-hidden="true">◇</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => openDrawer(Number(btn.dataset.open), btn.dataset.tab));
+      });
+
+      tbody.innerHTML = list.map(item => {
+        const realIdx = state.records.indexOf(item);
+        return `
+          <tr>
+            <td class="mono">(${esc(item.index)})</td>
+            <td style="font-family:var(--font-display);font-weight:600;color:var(--ink);">${esc(item.systemTitle)}</td>
+            <td class="mono" style="font-size:11px;">${esc(item.cluster)}</td>
+            <td style="max-width:220px;">${esc(item.problem)}</td>
+            <td style="max-width:220px;">${esc(item.resolution)}</td>
+            <td class="mono" style="font-size:11px;">${esc((item.stack || []).slice(0, 2).join(", "))}</td>
+            <td><button class="glass-btn glass-btn-light glass-btn-sm" data-open="${realIdx}" data-tab="problem" type="button">Inspect</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => openDrawer(Number(btn.dataset.open), btn.dataset.tab));
+      });
+
+      const cards = grid.querySelectorAll(".sys-card");
+      if (reduceMotion) {
+        cards.forEach(c => { c.classList.remove("pre-reveal"); c.classList.add("revealed"); });
+      } else {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.remove("pre-reveal");
+              en.target.classList.add("revealed");
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        cards.forEach(c => io.observe(c));
+      }
+    }
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderAtlas();
+    });
+    document.getElementById("search-clear").addEventListener("click", () => {
+      state.search = "";
+      document.getElementById("search-input").value = "";
+      renderAtlas();
+    });
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      state.cluster = "All";
+      state.search = "";
+      document.getElementById("search-input").value = "";
+      renderClusterPills();
+      renderAtlas();
+      showToast("Filters reset");
+    });
+
+    document.querySelectorAll("#view-seg .glass-seg-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll("#view-seg .glass-seg-item").forEach(b => b.classList.toggle("active", b === btn));
+        updateSegThumb("view-seg", "view-thumb");
+        renderAtlas();
+      });
+    });
+
+    // =====================================================================
+    // 6. INTERACTIVE 4-LAYER CSS-3D ISOMETRIC ARCHITECTURE DECK
+    // =====================================================================
+    function makeOrbitable(stage, stack, api) {
+      let dragging = false, sx = 0, sy = 0, rx = 56, rz = -36;
+      stage.addEventListener("pointerdown", e => { dragging = true; sx = e.clientX; sy = e.clientY; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      window.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        rz += (e.clientX - sx) * 0.42;
+        rx = Math.max(24, Math.min(76, rx - (e.clientY - sy) * 0.3));
+        sx = e.clientX; sy = e.clientY;
+        stack.style.setProperty("--rx", `${rx}deg`);
+        stack.style.setProperty("--rz", `${rz}deg`);
+      });
+      if (api) api.reset = () => { rx = 56; rz = -36; stack.style.setProperty("--rx", "56deg"); stack.style.setProperty("--rz", "-36deg"); };
+    }
+
+    const archOrbitApi = {};
+    function renderArchDeck() {
+      const list = document.getElementById("layer-stack-list");
+      list.innerHTML = ARCH_LAYERS.map((l, i) => `
+        <button class="layer-card ${i === state.archActive ? "active" : ""}" data-layer="${i}" type="button">
+          <div class="mono" style="font-size:10px;color:var(--dark-muted);margin-bottom:4px;">LAYER ${l.num}</div>
+          <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:#FFFFFF;margin-bottom:4px;">${esc(l.title)}</div>
+          <div style="font-size:13px;color:var(--dark-muted);">${esc(l.desc)}</div>
+        </button>
+      `).join("");
+
+      list.querySelectorAll(".layer-card").forEach(btn => {
+        btn.addEventListener("click", () => { state.archActive = Number(btn.dataset.layer); renderArchDeck(); });
+      });
+
+      const stack = document.getElementById("arch-iso-stack");
+      stack.style.setProperty("--spread", state.archExploded ? "52px" : "24px");
+      stack.innerHTML = ARCH_LAYERS.map((l, i) => `
+        <div class="iso-plane ${i === state.archActive ? "selected" : ""}" data-idx="${i}">
+          <span class="mono" style="font-size:10px;color:#FFFFFF;">${l.num} · ${esc(l.title)}</span>
+          <span class="mono" style="font-size:9px;color:var(--dark-muted);">${l.items.length} nodes</span>
+        </div>
+      `).join("");
+      stack.querySelectorAll(".iso-plane").forEach(pl => {
+        pl.addEventListener("click", () => { state.archActive = Number(pl.dataset.idx); renderArchDeck(); });
+      });
+
+      document.getElementById("arch-explode-label").textContent = state.archExploded ? "Collapse Stack" : "Explode Layers";
+      const act = ARCH_LAYERS[state.archActive];
+      document.getElementById("arch-active-detail").innerHTML = `
+        <div class="mono" style="font-size:10px;color:var(--dark-muted);margin-bottom:6px;">ACTIVE PLANE · ${act.num}</div>
+        <h3 style="font-family:var(--font-display);font-size:1.12rem;font-weight:600;margin-bottom:8px;">${esc(act.title)}</h3>
+        <ul class="d-list">${act.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      `;
+    }
+
+    makeOrbitable(document.getElementById("arch-iso-stage"), document.getElementById("arch-iso-stack"), archOrbitApi);
+    document.getElementById("arch-explode-btn").addEventListener("click", () => { state.archExploded = !state.archExploded; renderArchDeck(); });
+    document.getElementById("arch-reset-btn").addEventListener("click", () => { if (archOrbitApi.reset) archOrbitApi.reset(); showToast("View reset"); });
+
+    // =====================================================================
+    // 7. FAQ ACCORDION
+    // =====================================================================
+    function renderFaq() {
+      const wrap = document.getElementById("faq-list");
+      const visible = state.faqExpanded ? FAQ_ITEMS : FAQ_ITEMS.slice(0, 3);
+      wrap.innerHTML = visible.map((f, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button class="faq-trigger" type="button">
+            <span>${esc(f.q)}</span>
+            <span class="glass-btn glass-btn-dark glass-icon-btn-sm" aria-hidden="true"><span class="faq-plus-icon">+</span></span>
+          </button>
+          <div class="faq-panel" style="${i === 0 ? "max-height:180px;" : ""}">
+            <p>${esc(f.a)}</p>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll(".faq-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.parentElement;
+          const panel = item.querySelector(".faq-panel");
+          const open = !item.classList.contains("open");
+          item.classList.toggle("open", open);
+          panel.style.maxHeight = open ? `${panel.scrollHeight}px` : "0";
+        });
+      });
+
+      document.getElementById("faq-toggle-btn").textContent = state.faqExpanded ? "Show Less" : "Show More";
+    }
+    document.getElementById("faq-toggle-btn").addEventListener("click", () => { state.faqExpanded = !state.faqExpanded; renderFaq(); });
+
+    // =====================================================================
+    // 8. CASE-STUDY INSPECTOR DRAWER + SYNTHETIC ANONYMIZED SIMULATOR
+    // =====================================================================
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+
+    function openDrawer(idx, tab = "problem") {
+      state.drawerIdx = (idx + state.records.length) % state.records.length;
+      state.drawerTab = tab;
+      state.drawerPlane = 0;
+      state.simResolved = false;
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      renderDrawer();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.getElementById("drawer-prev").addEventListener("click", () => openDrawer(state.drawerIdx - 1, state.drawerTab));
+    document.getElementById("drawer-next").addEventListener("click", () => openDrawer(state.drawerIdx + 1, state.drawerTab));
+    document.getElementById("open-sample-btn").addEventListener("click", () => openDrawer(0, "problem"));
+
+    document.querySelectorAll("#drawer-seg .glass-seg-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.drawerTab = btn.dataset.tab;
+        renderDrawer();
+      });
+    });
+
+    function buildSyntheticRows(r) {
+      const prefix = r.cluster === "Logistics" ? "LANE" : r.cluster === "Commerce" ? "ORD" : "CASE";
+      return (r.signals || ["Manual exception spike", "SLA breach drift", "Queue backlog"]).slice(0, 3).map((sig, i) => ({
+        id: `${prefix}-${1042 + i * 17}`,
+        sig: sig.length > 42 ? sig.slice(0, 40) + "…" : sig,
+        sla: state.simResolved ? "Closed" : `${(i + 1) * 4}h left`,
+        label: state.simResolved ? (i === 2 ? "Routed" : "Resolved") : (i === 1 ? "Aging" : "Flagged"),
+        done: state.simResolved
+      }));
+    }
+
+    function renderDrawer() {
+      const r = state.records[state.drawerIdx];
+      if (!r) return;
+      document.getElementById("drawer-meta").textContent = `(${r.index}) · ${r.cluster} · ${r.status || "Pilot Ready"}`;
+      document.getElementById("drawer-title").textContent = r.systemTitle;
+      document.getElementById("drawer-count").textContent = `${state.drawerIdx + 1} / ${state.records.length}`;
+
+      document.querySelectorAll("#drawer-seg .glass-seg-item").forEach(b => b.classList.toggle("active", b.dataset.tab === state.drawerTab));
+      requestAnimationFrame(() => updateSegThumb("drawer-seg", "drawer-thumb"));
+
+      const body = document.getElementById("drawer-body");
+      if (state.drawerTab === "problem") {
+        body.innerHTML = `
+          <div class="d-card">
+            <div class="mono" style="font-size:10px;color:var(--dark-muted);margin-bottom:8px;">BOTTLENECK SUMMARY</div>
+            <p style="font-size:14.5px;line-height:1.62;">${esc(r.problem)}</p>
+          </div>
+          <div class="d-card">
+            <div class="mono" style="font-size:10px;color:var(--dark-muted);margin-bottom:8px;">SIGNALS DETECTED</div>
+            <ul class="d-list">${(r.signals || ["Manual queue spike", "SLA drift"]).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+          </div>
+          <div class="d-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <span class="mono" style="font-size:10.5px;color:var(--dark-muted);">IMPACT LABEL</span>
+            <span class="mono" style="font-size:10px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-dark);">${esc(r.impactLabel || "Pilot Ready / Pending Validation")}</span>
+          </div>
+        `;
+      } else if (state.drawerTab === "steps") {
+        const steps = r.steps || [
+          { phase: "01", title: "Signal Mining", detail: r.problem },
+          { phase: "02", title: "Data & Rules", detail: "Normalize logs and apply deterministic threshold checks." },
+          { phase: "03", title: "GenAI Triage", detail: r.resolution },
+          { phase: "04", title: "Pilot Review", detail: "Auditable queue with human approval gate." }
+        ];
+        body.innerHTML = steps.map(s => `
+          <div class="d-card">
+            <div class="mono" style="font-size:10px;color:var(--dark-muted);margin-bottom:4px;">PHASE ${esc(s.phase)}</div>
+            <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;margin-bottom:4px;">${esc(s.title)}</h4>
+            <p style="font-size:13.5px;color:var(--dark-muted);">${esc(s.detail)}</p>
+          </div>
+        `).join("");
+      } else if (state.drawerTab === "arch") {
+        const a = r.architecture || { ingestion: ["CSV export"], rulesEngine: ["SLA check"], aiLayer: ["Draft summary"], actionLayer: ["Audit queue"] };
+        const planes = [
+          { label: "01 · Ingestion", items: a.ingestion || [] },
+          { label: "02 · Rules Engine", items: a.rulesEngine || [] },
+          { label: "03 · GenAI Layer", items: a.aiLayer || [] },
+          { label: "04 · Action Layer", items: a.actionLayer || [] }
+        ];
+        const act = planes[state.drawerPlane];
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono" style="font-size:10px;color:var(--dark-muted);">DRAG TO TILT · CLICK PLANE</span>
+            <button class="glass-btn glass-btn-dark glass-btn-sm" id="drawer-explode-btn" type="button">${state.drawerExploded ? "Collapse Stack" : "Explode Layers"}</button>
+          </div>
+          <div class="iso-stage" id="d-iso-stage" style="height:260px;">
+            <div class="iso-stack" id="d-iso-stack" style="--spread:${state.drawerExploded ? "42px" : "20px"};">
+              ${planes.map((p, i) => `
+                <div class="iso-plane ${i === state.drawerPlane ? "selected" : ""}" data-idx="${i}">
+                  <span class="mono" style="font-size:10px;color:#FFFFFF;">${p.label}</span>
+                  <span class="mono" style="font-size:9px;color:var(--dark-muted);">${p.items.length} nodes</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="d-card">
+            <div class="mono" style="font-size:10px;color:var(--dark-muted);margin-bottom:8px;">${act.label}</div>
+            <ul class="d-list">${act.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+          </div>
+        `;
+        makeOrbitable(document.getElementById("d-iso-stage"), document.getElementById("d-iso-stack"));
+        document.getElementById("drawer-explode-btn").addEventListener("click", () => { state.drawerExploded = !state.drawerExploded; renderDrawer(); });
+        body.querySelectorAll(".iso-plane").forEach(pl => {
+          pl.addEventListener("click", () => { state.drawerPlane = Number(pl.dataset.idx); renderDrawer(); });
+        });
+      } else {
+        const rows = buildSyntheticRows(r);
+        const openCount = rows.filter(x => !x.done).length;
+        const doneCount = rows.filter(x => x.done).length;
+        body.innerHTML = `
+          <div class="d-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <span class="mono" style="font-size:10px;color:var(--dark-muted);">ANONYMIZED INTERACTIVE PREVIEW · ZERO BRAND URLS</span>
+              <button class="glass-btn ${state.simResolved ? "glass-btn-dark" : "glass-btn-dark-primary"} glass-btn-sm" id="sim-toggle-btn" type="button">
+                ${state.simResolved ? "Reset Queue" : "Run Automated Triage →"}
+              </button>
+            </div>
+            <div class="sim-kpis">
+              <div class="sim-kpi"><div class="mono" style="font-size:9px;color:var(--dark-muted);">QUEUE ITEMS</div><div class="sim-kpi-val">${rows.length}</div></div>
+              <div class="sim-kpi"><div class="mono" style="font-size:9px;color:var(--dark-muted);">OPEN FRICTION</div><div class="sim-kpi-val">${openCount}</div></div>
+              <div class="sim-kpi"><div class="mono" style="font-size:9px;color:var(--dark-muted);">TRIAGED</div><div class="sim-kpi-val">${doneCount}</div></div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="sim-table">
+                <thead><tr><th>Ref</th><th>Simulated Signal</th><th>SLA</th><th>State</th></tr></thead>
+                <tbody>
+                  ${rows.map(x => `<tr><td>${esc(x.id)}</td><td style="font-family:var(--font-body);">${esc(x.sig)}</td><td>${esc(x.sla)}</td><td><span class="sim-pill ${x.done ? "done" : ""}">${esc(x.label)}</span></td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="d-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:12.5px;color:var(--dark-muted);">External URLs withheld to keep company identities private.</span>
+            <button class="glass-btn glass-btn-dark glass-btn-sm" id="copy-record-json" type="button">Copy Record JSON</button>
+          </div>
+        `;
+        document.getElementById("sim-toggle-btn").addEventListener("click", () => { state.simResolved = !state.simResolved; renderDrawer(); });
+        document.getElementById("copy-record-json").addEventListener("click", () => copyText(JSON.stringify(r, null, 2), "Record JSON copied"));
+      }
+    }
+
+    // =====================================================================
+    // 9. LOAD JSON MODAL
+    // =====================================================================
+    const jsonModal = document.getElementById("json-modal");
+    const openJson = () => { setMenuOpen(false); jsonModal.classList.add("open"); document.getElementById("json-error").textContent = ""; };
+    const closeJson = () => jsonModal.classList.remove("open");
+
+    ["nav-json-btn", "open-json-btn", "hero-atlas-pill", "footer-load-json"].forEach(id => {
+      document.getElementById(id).addEventListener("click", openJson);
+    });
+    ["json-close", "json-cancel"].forEach(id => document.getElementById(id).addEventListener("click", closeJson));
+    ["json-dl-template", "footer-dl-template"].forEach(id => document.getElementById(id).addEventListener("click", downloadSchemaTemplate));
+
+    const dropZone = document.getElementById("drop-zone");
+    const readJsonFile = (file) => {
+      const rd = new FileReader();
+      rd.onload = () => { document.getElementById("json-textarea").value = rd.result; };
+      rd.readAsText(file);
+    };
+    document.getElementById("json-file").addEventListener("change", e => { if (e.target.files[0]) readJsonFile(e.target.files[0]); });
+    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) readJsonFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("json-apply").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("json-textarea").value);
+        const raw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.systems) ? parsed.systems : null);
+        if (!raw || !raw.length) throw new Error("Expected a JSON array or { systems: [...] }.");
+        const normalized = raw.map(normalizeRecord);
+        state.records = normalized;
+        state.isCustom = true;
+        state.cluster = "All";
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized)); } catch (_) {}
+        renderClusterPills();
+        renderAtlas();
+        closeJson();
+        showToast(`Loaded ${normalized.length} systems`);
+      } catch (err) {
+        document.getElementById("json-error").textContent = err.message;
+      }
+    });
+
+    document.getElementById("json-restore").addEventListener("click", () => {
+      state.records = [...DEFAULT_RECORDS];
+      state.isCustom = false;
+      state.cluster = "All";
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      renderClusterPills();
+      renderAtlas();
+      closeJson();
+      showToast(`Restored default ${DEFAULT_RECORDS.length} systems`);
+    });
+
+    // =====================================================================
+    // 10. COPY EMAIL, 3D SPINNING COIN & KEYBOARD SHORTCUTS
+    // =====================================================================
+    document.getElementById("copy-email-cta").addEventListener("click", () => {
+      copyText(CONTACT_EMAIL, "Email copied");
+      document.getElementById("email-readout").textContent = "Copied to clipboard";
+      setTimeout(() => { document.getElementById("email-readout").textContent = CONTACT_EMAIL; }, 2400);
+    });
+
+    let coinAngle = 0, spinning = false;
+    const coin = document.getElementById("coin-3d");
+    const coinShadow = document.getElementById("coin-shadow");
+    coin.addEventListener("click", () => {
+      if (spinning) return;
+      spinning = true;
+      const start = coinAngle;
+      const delta = 1080 + Math.floor(Math.random() * 360);
+      const t0 = performance.now();
+      coinShadow.style.transform = "scaleX(0.72)";
+      function step(now) {
+        const p = Math.min(1, (now - t0) / 1150);
+        const ease = 1 - Math.pow(1 - p, 4);
+        coinAngle = start + delta * ease;
+        coin.style.transform = `rotateX(14deg) rotateY(${coinAngle}deg)`;
+        if (p < 1) requestAnimationFrame(step);
+        else { spinning = false; coinShadow.style.transform = "scaleX(1)"; }
+      }
+      requestAnimationFrame(step);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { setMenuOpen(false); closeDrawer(); closeJson(); }
+      if (drawer.classList.contains("open")) {
+        if (e.key === "ArrowRight") openDrawer(state.drawerIdx + 1, state.drawerTab);
+        if (e.key === "ArrowLeft") openDrawer(state.drawerIdx - 1, state.drawerTab);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      updateSegThumb("cluster-seg", "cluster-thumb");
+      updateSegThumb("view-seg", "view-thumb");
+      if (drawer.classList.contains("open")) updateSegThumb("drawer-seg", "drawer-thumb");
+    });
+
+    // =====================================================================
+    // 11. BOOT
+    // =====================================================================
+    renderClusterPills();
+    renderAtlas();
+    renderArchDeck();
+    renderFaq();
+    requestAnimationFrame(() => updateSegThumb("view-seg", "view-thumb"));
+  </script>
 </body>
 </html>
