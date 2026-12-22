@@ -637,14 +637,19 @@
     /* =====================================================================
        6. SEAMLESS ROUNDED CHAPTER BRIDGES
        ===================================================================== */
+    /* Soft atmospheric mesh behind light glass cards so frosted blur shines */
     .white-sheet {
       position: relative;
       z-index: 2;
-      background: var(--white);
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 18%, rgba(148, 163, 184, 0.18), transparent 70%),
+        radial-gradient(ellipse 55% 42% at 86% 32%, rgba(203, 213, 225, 0.24), transparent 70%),
+        radial-gradient(ellipse 52% 45% at 50% 82%, rgba(148, 163, 184, 0.16), transparent 72%),
+        #F2F4F7;
       color: var(--ink);
       border-radius: clamp(22px, 3.2vw, 34px);
       margin-top: -32px;
-      box-shadow: 0 -1px 0 rgba(255, 255, 255, .5), 0 -24px 80px rgba(0, 0, 0, .12), 0 28px 80px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 -1px 0 rgba(255, 255, 255, .65), 0 -24px 80px rgba(0, 0, 0, .14), 0 28px 80px rgba(0, 0, 0, 0.42);
       padding: clamp(68px, 8.5vw, 120px) 0;
     }
 
@@ -737,10 +742,16 @@
       gap: 16px;
       padding: 22px;
       border-radius: 22px;
-      border: 1px solid var(--line-light);
-      background: var(--white);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 8px 28px rgba(11, 13, 17, .035);
-      transition: transform 0.32s var(--ease-spring), opacity 0.42s ease, filter 0.42s ease, border-color 0.22s ease, box-shadow 0.26s ease;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.46) 55%, rgba(255, 255, 255, 0.64) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(11, 13, 17, 0.07),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(11, 13, 17, 0.04),
+        0 14px 34px -18px rgba(11, 13, 17, 0.16);
+      transition: transform 0.32s var(--ease-spring), opacity 0.42s ease, filter 0.42s ease, border-color 0.22s ease, box-shadow 0.26s ease, background 0.26s ease;
     }
 
     .sys-card::after {
@@ -748,13 +759,21 @@
       position: absolute;
       inset: 0 0 auto;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
       pointer-events: none;
     }
 
     .sys-card.pre-reveal { opacity: 0.45; filter: blur(2px); transform: translateY(14px); }
     .sys-card.revealed { opacity: 1; filter: blur(0px); transform: translateY(0); }
-    .sys-card:hover { border-color: var(--line-light-strong); box-shadow: 0 22px 48px -28px rgba(11, 13, 17, .30), 0 1px 0 #fff inset; transform: translateY(-3px); }
+    .sys-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(241, 245, 249, 0.58) 55%, rgba(255, 255, 255, 0.78) 100%);
+      border-color: rgba(255, 255, 255, 1);
+      box-shadow:
+        0 0 0 1px rgba(11, 13, 17, 0.13),
+        inset 0 1.5px 0 #FFFFFF,
+        0 24px 50px -22px rgba(11, 13, 17, 0.26);
+      transform: translateY(-3px);
+    }
 
     .sys-card-top {
       display: flex;
@@ -805,7 +824,16 @@
       border-bottom: 1px solid var(--line-light);
     }
 
-    .matrix-shell { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line-light); border-radius: 20px; background: var(--white); }
+    .matrix-shell {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(241, 245, 249, 0.50));
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(11, 13, 17, 0.08), inset 0 1.5px 0 #FFFFFF, 0 14px 36px -20px rgba(11, 13, 17, 0.14);
+    }
     table.matrix { width: 100%; border-collapse: collapse; min-width: 960px; text-align: left; }
     table.matrix th { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 14px 16px; background: var(--surface-light); border-bottom: 1px solid var(--line-light); white-space: nowrap; }
     table.matrix td { padding: 14px 16px; border-bottom: 1px solid var(--line-light); font-size: 13px; color: var(--ink-muted); vertical-align: top; }
@@ -853,19 +881,19 @@
       text-align: left;
       padding: 18px 20px;
       border-radius: 18px;
-      background: rgba(14, 17, 23, 0.62);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--line-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(14, 18, 26, 0.48) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px -18px rgba(0, 0, 0, 0.65);
       transition: all 0.24s var(--ease-spring);
     }
 
-    .layer-card:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateX(3px); }
+    .layer-card:hover { border-color: rgba(255, 255, 255, 0.34); transform: translateX(3px); }
     .layer-card.active {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
-      border-color: rgba(255, 255, 255, 0.42);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 16px 36px -18px rgba(0, 0, 0, 0.72);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.46), 0 18px 40px -18px rgba(0, 0, 0, 0.78);
     }
 
     .iso-panel {
@@ -875,11 +903,11 @@
       gap: 18px;
       padding: 22px;
       border-radius: 24px;
-      background: rgba(10, 12, 16, 0.68);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--line-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 64px -24px rgba(0, 0, 0, 0.8);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 12, 16, 0.56) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 28px 64px -24px rgba(0, 0, 0, 0.8);
     }
 
     .iso-stage {
@@ -939,11 +967,11 @@
     .method-card {
       padding: 26px 22px;
       border-radius: 20px;
-      background: rgba(12, 14, 18, 0.60);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--line-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(12, 14, 20, 0.46) 58%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -18px rgba(0, 0, 0, 0.68);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -956,10 +984,11 @@
 
     .faq-item {
       border-radius: 18px;
-      border: 1px solid var(--line-dark);
-      background: rgba(12, 14, 18, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(12, 14, 20, 0.50) 60%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 32px -18px rgba(0, 0, 0, 0.64);
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
@@ -1089,7 +1118,15 @@
     .drawer-body { padding: 22px 24px; overflow-y: auto; overscroll-behavior: contain; flex: 1; display: flex; flex-direction: column; gap: 14px; }
     .drawer-foot { padding: 14px 24px; border-top: 1px solid var(--line-dark); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-    .d-card { padding: 18px; border-radius: 16px; border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.035); }
+    .d-card {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -16px rgba(0, 0, 0, 0.65);
+    }
     .d-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: rgba(248, 250, 252, 0.82); }
     .d-list li { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-dark-soft); background: rgba(255, 255, 255, 0.025); }
 
