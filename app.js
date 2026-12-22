@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Operational Control Tower — Main Interactive App
-   100% Data-Driven from window.CONTROL_TOWER_DATA (src/data/prototypes.js)
+   Operational Atlas — Monochrome Editorial Interactive App
+   100% Data-Driven from window.CONTROL_TOWER_DATA (zero company names)
+   Includes built-in Anonymized Interactive Preview Simulator in Case Drawer
    ========================================================================== */
 
 (function () {
@@ -20,6 +21,7 @@
     drawerId: null,
     drawerTab: "problem",
     lastFocused: null,
+    simResolved: false,
   };
 
   let topologyController = null;
@@ -27,21 +29,49 @@
 
   function esc(str) {
     return String(str ?? "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     }[m]));
   }
 
-  function accentHex(token) {
-    if (token === "emerald") return "#34D399";
-    if (token === "amber") return "#FBBF24";
-    return "#38BDF8";
+  function pad2(n) {
+    return String(n).padStart(2, "0");
   }
 
-  // Derive clusters dynamically from records
+  // Quick editorial circular-ring preloader (auto-completes in ~950ms)
+  function initPreloader() {
+    const loader = document.getElementById("preloader");
+    const pctEl = document.getElementById("preloader-pct");
+    const arcEl = document.getElementById("preloader-arc");
+    const skipBtn = document.getElementById("preloader-skip");
+    if (!loader) return;
+
+    const circumference = 678.58;
+    let dismissed = false;
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      loader.classList.add("done");
+    }
+
+    skipBtn.addEventListener("click", dismiss);
+
+    const start = performance.now();
+    const duration = 900;
+    function tick(now) {
+      if (dismissed) return;
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      pctEl.textContent = `${Math.round(eased * 100)}%`;
+      arcEl.style.strokeDashoffset = String(circumference * (1 - eased));
+      if (p < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(dismiss, 180);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
   function getClusters() {
     const map = new Map();
     systems.forEach((s) => {
@@ -73,143 +103,98 @@
       if (state.category !== "All" && s.category !== state.category) return false;
       if (state.host !== "All" && (s.host || "Other") !== state.host) return false;
       if (!q) return true;
-      const haystack = [
-        s.name,
-        s.systemTitle,
-        s.category,
-        s.host,
-        s.problem.summary,
-        s.resolution.summary,
-        ...s.problem.signals,
-        ...s.stack,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return q.split(/\s+/).every((term) => haystack.includes(term));
+      const hay = [
+        s.name, s.systemTitle, s.category, s.host,
+        s.problem.summary, s.resolution.summary,
+        ...s.problem.signals, ...s.stack,
+      ].join(" ").toLowerCase();
+      return q.split(/\s+/).every((t) => hay.includes(t));
     });
   }
 
-  // =========================================================================
-  // Hydrate Static Meta Copy & Telemetry Strip
-  // =========================================================================
   function hydrateMeta() {
-    document.getElementById("brand-monogram").textContent = meta.monogram;
-    document.getElementById("brand-name").textContent = meta.brandName;
-    document.getElementById("hero-badge").querySelector("span:last-child").textContent = meta.hero.badge;
-    document.getElementById("hero-headline").textContent = meta.hero.headline;
-    document.getElementById("hero-subheadline").textContent = meta.hero.subheadline;
-    document.getElementById("hero-primary-cta").textContent = meta.hero.primaryCta;
-    document.getElementById("hero-secondary-cta").textContent = meta.hero.secondaryCta;
-
-    document.getElementById("live-counter-text").textContent = `${systems.length} Anonymized Systems`;
-    document.getElementById("footer-owner-name").textContent = meta.owner.name;
+    document.getElementById("live-counter-text").textContent = `(${systems.length})`;
+    document.getElementById("footer-owner-name").textContent = "Operational Atlas";
     document.getElementById("footer-owner-role").textContent = meta.owner.role;
-    document.getElementById("footer-count-note").textContent = `${systems.length} Systems · Data-driven schema`;
+    document.getElementById("footer-count-note").textContent = `${systems.length} anonymized systems · zero brand leaks`;
 
-    // Social links
     const socialRow = document.getElementById("footer-social-links");
     socialRow.innerHTML = meta.owner.links
-      .map(
-        (lnk) =>
-          `<a href="${esc(lnk.href)}" class="btn btn-secondary btn-sm">${esc(lnk.label)}</a>`
-      )
+      .map((l) => `<a href="${esc(l.href)}" class="btn btn-outline btn-sm">${esc(l.label)}</a>`)
       .join("");
 
-    // Tech stack ticker (duplicated for seamless loop)
-    const tickerTrack = document.getElementById("tech-ticker-track");
+    const ticker = document.getElementById("tech-ticker-track");
     const items = meta.techTicker.map((t) => `<span class="ticker-item">${esc(t)}</span>`).join("");
-    tickerTrack.innerHTML = items + items;
+    ticker.innerHTML = items + items;
 
-    // 4-slot telemetry strip (100% derived from data)
     const clusters = getClusters();
     const hosts = getHosts();
     const totalSignals = systems.reduce((acc, s) => acc + s.problem.signals.length, 0);
-    const slots = [
-      { value: systems.length, label: "Systems Mapped", color: "var(--accent-cyan)" },
-      { value: clusters.length, label: "Problem Clusters", color: "var(--accent-emerald)" },
-      { value: totalSignals, label: "Bottleneck Signals", color: "var(--signal-coral)" },
-      { value: hosts.length, label: "Runtime Targets", color: "var(--accent-amber)" },
+    const strip = [
+      { v: pad2(systems.length), l: "Anonymized Systems" },
+      { v: pad2(clusters.length), l: "Problem Clusters" },
+      { v: String(totalSignals), l: "Friction Signals Mapped" },
+      { v: pad2(hosts.length), l: "Runtime Targets" },
     ];
-    document.getElementById("telemetry-strip").innerHTML = slots
-      .map(
-        (s) => `
-        <div class="telemetry-slot">
-          <div class="telemetry-value" style="color:${s.color}">${s.value}</div>
-          <div class="telemetry-label">${esc(s.label)}</div>
-        </div>`
-      )
+    document.getElementById("telemetry-strip").innerHTML = strip
+      .map((s) => `<div class="index-slot"><div class="index-num">${s.v}</div><div class="index-lbl">${esc(s.l)}</div></div>`)
       .join("");
 
-    // Methodology Timeline
     document.getElementById("methodology-grid").innerHTML = meta.methodology
       .map(
         (m) => `
-        <article class="stage-card glass-card">
-          <span class="stage-node">${esc(m.stage)}</span>
+        <article class="stage-card">
+          <div class="stage-node">(${esc(m.stage)})</div>
           <h3>${esc(m.title)}</h3>
           <p class="stage-sub">${esc(m.subtitle)}</p>
           <p class="stage-detail">${esc(m.detail)}</p>
           <ul class="stage-outputs">
-            ${m.outputs.map((o) => `<li>${esc(o)}</li>`).join("")}
+            ${m.outputs.map((o) => `<li>→ ${esc(o)}</li>`).join("")}
           </ul>
         </article>`
       )
       .join("");
   }
 
-  // =========================================================================
-  // Filter Pills & Cluster Legend
-  // =========================================================================
   function renderFilters() {
     const clusters = getClusters();
     const hosts = getHosts();
 
-    // Cluster legend inside Hero 3D Stage
     const legend = document.getElementById("cluster-legend");
     legend.innerHTML = clusters
       .map(
         (c) => `
         <button type="button" class="legend-btn ${state.category === c.category ? "active" : ""}" data-category="${esc(c.category)}">
-          <span class="pulse-dot ${esc(c.accentToken)}"></span>
+          <span class="legend-dot"></span>
           <span>${esc(c.shortLabel)} (${c.count})</span>
         </button>`
       )
       .join("");
-    legend.querySelectorAll(".legend-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectCategoryFromTopology(btn.dataset.category));
-    });
+    legend.querySelectorAll(".legend-btn").forEach((b) =>
+      b.addEventListener("click", () => selectCategoryFromTopology(b.dataset.category))
+    );
 
-    // Category pills
     const catRow = document.getElementById("category-pills");
     catRow.innerHTML = [
       `<button type="button" class="filter-pill ${state.category === "All" ? "active" : ""}" data-cat="All">All <span class="count">${systems.length}</span></button>`,
       ...clusters.map(
-        (c) =>
-          `<button type="button" class="filter-pill ${state.category === c.category ? "active" : ""}" data-cat="${esc(c.category)}" data-accent="${esc(c.accentToken)}">${esc(c.shortLabel)} <span class="count">${c.count}</span></button>`
+        (c) => `<button type="button" class="filter-pill ${state.category === c.category ? "active" : ""}" data-cat="${esc(c.category)}">${esc(c.shortLabel)} <span class="count">${c.count}</span></button>`
       ),
     ].join("");
-    catRow.querySelectorAll(".filter-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.category = btn.dataset.cat;
-        syncUI();
-      });
-    });
+    catRow.querySelectorAll(".filter-pill").forEach((b) =>
+      b.addEventListener("click", () => { state.category = b.dataset.cat; syncUI(); })
+    );
 
-    // Host pills
     const hostRow = document.getElementById("host-pills");
     hostRow.innerHTML = [
       `<button type="button" class="filter-pill ${state.host === "All" ? "active" : ""}" data-host="All">All <span class="count">${systems.length}</span></button>`,
       ...hosts.map(
-        (h) =>
-          `<button type="button" class="filter-pill ${state.host === h.host ? "active" : ""}" data-host="${esc(h.host)}">${esc(h.host)} <span class="count">${h.count}</span></button>`
+        (h) => `<button type="button" class="filter-pill ${state.host === h.host ? "active" : ""}" data-host="${esc(h.host)}">${esc(h.host)} <span class="count">${h.count}</span></button>`
       ),
     ].join("");
-    hostRow.querySelectorAll(".filter-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.host = btn.dataset.host;
-        syncUI();
-      });
-    });
+    hostRow.querySelectorAll(".filter-pill").forEach((b) =>
+      b.addEventListener("click", () => { state.host = b.dataset.host; syncUI(); })
+    );
   }
 
   function selectCategoryFromTopology(cat) {
@@ -218,17 +203,12 @@
     document.getElementById("systems").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // =========================================================================
-  // Cards Grid (with 3D Perspective Tilt + Radial Spotlight) & Matrix Table
-  // =========================================================================
   function renderResults() {
     const filtered = getFilteredSystems();
     const grid = document.getElementById("cards-grid");
     const matrixShell = document.getElementById("matrix-shell");
     const emptyState = document.getElementById("empty-state");
-    const summary = document.getElementById("results-summary");
-
-    summary.textContent = `Showing ${filtered.length} of ${systems.length} systems`;
+    document.getElementById("results-summary").textContent = `${filtered.length} / ${systems.length} systems`;
 
     if (filtered.length === 0) {
       grid.hidden = true;
@@ -241,17 +221,14 @@
     grid.hidden = state.view !== "grid";
     matrixShell.hidden = state.view !== "matrix";
 
-    // Render 3D Cards
     grid.innerHTML = filtered
-      .map(
-        (s) => `
-        <button type="button" class="sys-card" data-id="${esc(s.id)}" data-accent="${esc(s.accentToken)}">
-          <div class="card-top-row">
-            <span class="cat-pill">${esc(s.category)}</span>
-            <span class="status-pill">
-              <span class="pulse-dot ${esc(s.status === "live" ? "emerald" : s.accentToken)}"></span>
-              <span>${esc(s.status)}</span>
-            </span>
+      .map((s) => {
+        const globalIdx = systems.findIndex((x) => x.id === s.id) + 1;
+        return `
+        <button type="button" class="sys-card" data-id="${esc(s.id)}">
+          <div class="card-head">
+            <span class="card-index">(${pad2(globalIdx)})</span>
+            <span class="card-cat-tag">${esc(s.category.split("&")[0].trim())}</span>
           </div>
           <p class="card-domain">${esc(s.name)}</p>
           <h3 class="card-title">${esc(s.systemTitle)}</h3>
@@ -263,62 +240,39 @@
           </div>
           <div class="card-footer">
             <span class="card-host">${esc(s.host || "Prototype")}</span>
-            <span class="card-cta">Inspect Case →</span>
+            <span class="card-cta">See Case ↗</span>
           </div>
-        </button>`
-      )
+        </button>`;
+      })
       .join("");
 
-    // Bind 3D tilt + spotlight + click on cards
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    grid.querySelectorAll(".sys-card").forEach((card) => {
-      card.addEventListener("click", () => openDrawer(card.dataset.id, card));
-      if (!reduced) {
-        card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const px = x / rect.width;
-          const py = y / rect.height;
-          const rotY = (px - 0.5) * 9; // max +-4.5 deg
-          const rotX = (0.5 - py) * 9;
-          card.style.setProperty("--mx", `${px * 100}%`);
-          card.style.setProperty("--my", `${py * 100}%`);
-          card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
-        });
-        card.addEventListener("pointerleave", () => {
-          card.style.transform = "";
-        });
-      }
-    });
+    grid.querySelectorAll(".sys-card").forEach((c) =>
+      c.addEventListener("click", () => openDrawer(c.dataset.id, c))
+    );
 
-    // Render Matrix Table
     const tbody = document.getElementById("matrix-tbody");
     tbody.innerHTML = filtered
-      .map(
-        (s) => `
+      .map((s) => {
+        const globalIdx = systems.findIndex((x) => x.id === s.id) + 1;
+        return `
         <tr data-id="${esc(s.id)}">
+          <td class="mono" style="color:var(--ink)">(${pad2(globalIdx)})</td>
           <td>
             <div class="matrix-title">${esc(s.systemTitle)}</div>
-            <div class="mono-hint">${esc(s.name)}</div>
+            <div class="mono muted-ink" style="font-size:10px">${esc(s.name)}</div>
           </td>
-          <td><span class="cat-pill" style="color:${accentHex(s.accentToken)};border-color:${accentHex(s.accentToken)}55;background:${accentHex(s.accentToken)}1a">${esc(s.category.split("&")[0].trim())}</span></td>
+          <td class="mono" style="font-size:10px;white-space:nowrap">${esc(s.category.split("&")[0].trim())}</td>
           <td class="matrix-problem">${esc(s.problem.summary)}</td>
           <td class="matrix-resolution">${esc(s.resolution.summary)}</td>
-          <td>
-            <div class="stack-row">
-              ${s.stack.slice(0, 2).map((st) => `<span class="stack-tag">${esc(st)}</span>`).join("")}
-            </div>
-          </td>
-          <td><span class="status-pill"><span class="pulse-dot ${esc(s.accentToken)}"></span>${esc(s.status)}</span></td>
-          <td class="col-action"><span class="mono-label" style="color:${accentHex(s.accentToken)}">Inspect →</span></td>
-        </tr>`
-      )
+          <td><div class="stack-row">${s.stack.slice(0, 2).map((st) => `<span class="stack-tag">${esc(st)}</span>`).join("")}</div></td>
+          <td class="col-action"><span class="mono" style="color:var(--ink)">Open ↗</span></td>
+        </tr>`;
+      })
       .join("");
 
-    tbody.querySelectorAll("tr").forEach((tr) => {
-      tr.addEventListener("click", () => openDrawer(tr.dataset.id, tr));
-    });
+    tbody.querySelectorAll("tr").forEach((tr) =>
+      tr.addEventListener("click", () => openDrawer(tr.dataset.id, tr))
+    );
   }
 
   function syncUI() {
@@ -327,12 +281,9 @@
     if (topologyController) topologyController.setActiveCategory(state.category);
   }
 
-  // =========================================================================
-  // Overview 3D Isometric Architecture Blueprint
-  // =========================================================================
   function initOverviewArchitecture() {
     const host = document.getElementById("overview-isometric-host");
-    const detailPanel = document.getElementById("overview-arch-details");
+    const panel = document.getElementById("overview-arch-details");
     const explodeBtn = document.getElementById("overview-explode-btn");
 
     const refArch = {
@@ -346,50 +297,39 @@
       initialSelected: 1,
       initialExploded: true,
       onSelectLayer(layer, items, idx) {
-        renderOverviewDetail(detailPanel, controller, refArch, idx);
+        panel.innerHTML = `
+          <div>
+            <span class="mono" style="color:rgba(255,255,255,0.48)">LAYER INSPECTOR</span>
+            <h3 style="margin:6px 0 4px;font-size:20px;font-weight:600;letter-spacing:-0.025em">Select any plane to inspect</h3>
+            <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.62)">All ${systems.length} anonymized cases follow this exact four-layer separation.</p>
+          </div>
+          <div class="layer-selector-list">
+            ${window.LAYER_META.map(
+              (l, i) => `
+              <button type="button" class="layer-row-btn ${i === idx ? "active" : ""}" data-idx="${i}">
+                <div class="layer-row-title">${l.num} · ${esc(l.title)}</div>
+                <div class="layer-row-desc">${esc(l.desc)}</div>
+                <div class="stack-row" style="margin-top:8px">
+                  ${(refArch[l.key] || []).map((item) => `<span class="stack-tag">${esc(item)}</span>`).join("")}
+                </div>
+              </button>`
+            ).join("")}
+          </div>
+        `;
+        panel.querySelectorAll(".layer-row-btn").forEach((b) =>
+          b.addEventListener("click", () => controller.setSelected(Number(b.dataset.idx)))
+        );
       },
     });
 
     explodeBtn.addEventListener("click", () => {
-      const isExp = controller.toggleExplode();
-      explodeBtn.textContent = isExp ? "Collapse Stack" : "Explode Layers";
-    });
-    explodeBtn.textContent = "Collapse Stack";
-  }
-
-  function renderOverviewDetail(panel, controller, refArch, activeIdx) {
-    const metaList = window.LAYER_META;
-    panel.innerHTML = `
-      <div>
-        <span class="mono-label muted">LAYER INSPECTOR</span>
-        <h3 style="margin:6px 0 4px;font-family:var(--font-display);font-size:20px;letter-spacing:-0.02em">Click any plane to inspect</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--text-secondary)">All ${systems.length} prototypes share this exact four-layer separation so detection stays transparent and deterministic.</p>
-      </div>
-      <div class="layer-selector-list">
-        ${metaList
-          .map(
-            (l, i) => `
-          <button type="button" class="layer-row-btn ${i === activeIdx ? "active" : ""}" data-idx="${i}" style="${i === activeIdx ? `border-color:${l.accent}88` : ""}">
-            <div>
-              <div class="layer-row-title" style="${i === activeIdx ? `color:${l.accent}` : ""}">${l.num} · ${esc(l.title)}</div>
-              <div class="layer-row-desc">${esc(l.desc)}</div>
-              <div class="stack-row" style="margin-top:8px">
-                ${(refArch[l.key] || []).map((item) => `<span class="stack-tag">${esc(item)}</span>`).join("")}
-              </div>
-            </div>
-          </button>`
-          )
-          .join("")}
-      </div>
-    `;
-
-    panel.querySelectorAll(".layer-row-btn").forEach((btn) => {
-      btn.addEventListener("click", () => controller.setSelected(Number(btn.dataset.idx)));
+      const exp = controller.toggleExplode();
+      explodeBtn.textContent = exp ? "Collapse Stack" : "Explode Layers";
     });
   }
 
   // =========================================================================
-  // Case-Study Inspector Drawer
+  // Drawer + Built-in Anonymized Interactive Preview Simulator
   // =========================================================================
   const drawer = document.getElementById("inspector-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
@@ -401,16 +341,12 @@
 
     state.drawerId = id;
     state.drawerTab = "problem";
+    state.simResolved = false;
     state.lastFocused = triggerEl || document.activeElement;
 
-    const hex = accentHex(rec.accentToken);
-    const catPill = document.getElementById("drawer-cat-pill");
-    catPill.textContent = rec.category;
-    catPill.style.color = hex;
-    catPill.style.borderColor = `${hex}66`;
-    catPill.style.background = `${hex}1f`;
-
-    document.getElementById("drawer-status-text").textContent = rec.status;
+    const idx = systems.findIndex((x) => x.id === id) + 1;
+    document.getElementById("drawer-index-label").textContent = `(${pad2(idx)})`;
+    document.getElementById("drawer-cat-pill").textContent = rec.category.split("&")[0].trim();
     document.getElementById("drawer-host-label").textContent = rec.host || "Prototype";
     document.getElementById("drawer-title").textContent = rec.systemTitle;
     document.getElementById("drawer-domain").textContent = rec.name;
@@ -433,25 +369,126 @@
     if (!state.drawerId) return;
     drawer.classList.remove("open");
     backdrop.classList.remove("open");
-    if (drawerIsoController) {
-      drawerIsoController.destroy();
-      drawerIsoController = null;
-    }
+    if (drawerIsoController) { drawerIsoController.destroy(); drawerIsoController = null; }
     setTimeout(() => {
       drawer.hidden = true;
       backdrop.hidden = true;
       document.body.style.overflow = "";
-      if (state.lastFocused && typeof state.lastFocused.focus === "function") {
-        state.lastFocused.focus();
-      }
+      if (state.lastFocused && typeof state.lastFocused.focus === "function") state.lastFocused.focus();
       state.drawerId = null;
     }, 260);
   }
 
-  function moveTabIndicator(tabBtn) {
+  function moveTabIndicator(btn) {
     const ind = document.getElementById("drawer-tab-indicator");
-    ind.style.width = `${tabBtn.offsetWidth}px`;
-    ind.style.transform = `translateX(${tabBtn.offsetLeft - 14}px)`;
+    ind.style.width = `${btn.offsetWidth}px`;
+    ind.style.transform = `translateX(${btn.offsetLeft - 16}px)`;
+  }
+
+  function buildSyntheticRows(rec) {
+    const prefix = rec.category.startsWith("Logistics") ? "LANE"
+      : rec.category.startsWith("Commerce") ? "ORD"
+      : "CASE";
+    return rec.problem.signals.slice(0, 3).map((sig, i) => {
+      const id = `${prefix}-${1042 + i * 17}`;
+      const shortSig = sig.length > 44 ? sig.slice(0, 42) + "…" : sig;
+      const beforeStatus = i === 0 ? "flagged" : i === 1 ? "review" : "flagged";
+      const beforeLabel = i === 0 ? "Flagged" : i === 1 ? "Aging" : "Blocked";
+      const afterLabel = i === 2 ? "Routed" : "Resolved";
+      return {
+        id,
+        signal: shortSig,
+        statusClass: state.simResolved ? "resolved" : beforeStatus,
+        statusLabel: state.simResolved ? afterLabel : beforeLabel,
+        sla: state.simResolved ? "Closed" : `${(i + 1) * 4}h left`,
+      };
+    });
+  }
+
+  function renderPreviewTab(rec) {
+    const rows = buildSyntheticRows(rec);
+    const flaggedCount = rows.filter((r) => r.statusClass !== "resolved").length;
+    const resolvedCount = rows.filter((r) => r.statusClass === "resolved").length;
+
+    drawerBody.innerHTML = `
+      <div class="drawer-panel">
+        <div class="info-block" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="mono" style="color:var(--ink)">ANONYMIZED INTERACTIVE PREVIEW · SYNTHETIC DATA ONLY</span>
+          <button type="button" class="btn ${state.simResolved ? "btn-outline" : "btn-dark"} btn-sm" id="sim-toggle-btn">
+            ${state.simResolved ? "Reset Queue" : "Run Automated Triage →"}
+          </button>
+        </div>
+
+        <div class="sim-frame">
+          <div class="sim-topbar">
+            <div style="display:flex;align-items:center">
+              <span class="sim-dots"><span></span><span></span><span></span></span>
+              <span class="mono" style="color:#FFFFFF">${esc(rec.name)} // WORKBENCH</span>
+            </div>
+            <span class="mono" style="color:rgba(255,255,255,0.55)">NO BRAND URL EXPOSED</span>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-kpis">
+              <div class="sim-kpi">
+                <div class="mono muted-ink" style="font-size:9.5px">Queue Items</div>
+                <div class="sim-kpi-val">${rows.length}</div>
+              </div>
+              <div class="sim-kpi">
+                <div class="mono muted-ink" style="font-size:9.5px">Open Friction</div>
+                <div class="sim-kpi-val" style="color:${flaggedCount > 0 ? "var(--err-ink)" : "var(--ok-ink)"}">${flaggedCount}</div>
+              </div>
+              <div class="sim-kpi">
+                <div class="mono muted-ink" style="font-size:9.5px">Triaged / Closed</div>
+                <div class="sim-kpi-val" style="color:var(--ok-ink)">${resolvedCount}</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="sim-table">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Simulated Signal</th>
+                    <th>SLA Clock</th>
+                    <th>State</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows
+                    .map(
+                      (r) => `
+                    <tr>
+                      <td>${esc(r.id)}</td>
+                      <td style="font-family:var(--font-sans);color:var(--ink-body)">${esc(r.signal)}</td>
+                      <td>${esc(r.sla)}</td>
+                      <td><span class="sim-badge ${r.statusClass}">${esc(r.statusLabel)}</span></td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flow-strip">
+              <div class="flow-node"><strong>01 Ingest</strong>${esc(rec.architecture.ingestion[0] || "Raw signals")}</div>
+              <div class="flow-node"><strong>02 Rules</strong>${esc(rec.architecture.rulesEngine[0] || "SLA logic")}</div>
+              <div class="flow-node"><strong>03 AI Assist</strong>${esc(rec.architecture.aiLayer[0] || "Summary draft")}</div>
+              <div class="flow-node"><strong>04 Action</strong>${esc(rec.architecture.actionLayer[0] || "Escalation")}</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin:0;font-size:12.5px;color:var(--ink-muted)">
+          External prototype links are intentionally withheld so company names, logos, and client branding stay private. Full walkthroughs are available on request.
+        </p>
+      </div>
+    `;
+
+    document.getElementById("sim-toggle-btn").addEventListener("click", () => {
+      state.simResolved = !state.simResolved;
+      renderPreviewTab(rec);
+    });
   }
 
   function setDrawerTab(tabName) {
@@ -459,24 +496,21 @@
     const rec = systems.find((s) => s.id === state.drawerId);
     if (!rec) return;
 
-    if (drawerIsoController) {
-      drawerIsoController.destroy();
-      drawerIsoController = null;
-    }
+    if (drawerIsoController) { drawerIsoController.destroy(); drawerIsoController = null; }
 
     drawer.querySelectorAll(".drawer-tab").forEach((btn) => {
-      const isAct = btn.dataset.tab === tabName;
-      btn.classList.toggle("active", isAct);
-      btn.setAttribute("aria-selected", String(isAct));
-      if (isAct) moveTabIndicator(btn);
+      const act = btn.dataset.tab === tabName;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", String(act));
+      if (act) moveTabIndicator(btn);
     });
 
     if (tabName === "problem") {
       drawerBody.innerHTML = `
         <div class="drawer-panel">
-          <div class="info-block coral">
+          <div class="info-block err">
             <h3 class="block-heading">Core Bottleneck</h3>
-            <p style="margin:0;font-size:14.5px;color:#F8FAFC">${esc(rec.problem.summary)}</p>
+            <p style="margin:0;font-size:14.5px;color:var(--ink)">${esc(rec.problem.summary)}</p>
           </div>
           <div class="info-block">
             <h3 class="block-heading">Observed Friction Signals</h3>
@@ -484,17 +518,17 @@
               ${rec.problem.signals.map((sig) => `<li>${esc(sig)}</li>`).join("")}
             </ul>
           </div>
-          <div class="info-block emerald">
-            <h3 class="block-heading">Target Resolution</h3>
-            <p style="margin:0;font-size:14px;color:#F8FAFC">${esc(rec.resolution.summary)}</p>
+          <div class="info-block ok">
+            <h3 class="block-heading">Repeatable Resolution</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink)">${esc(rec.resolution.summary)}</p>
           </div>
           <div class="metric-pair">
             <div class="metric-box">
-              <div class="mono-label muted">Impact Metric</div>
+              <div class="mono muted-ink" style="font-size:10px">Impact Metric</div>
               <div class="metric-box-val">${esc(rec.problem.impactLabel)}</div>
             </div>
             <div class="metric-box">
-              <div class="mono-label muted">Outcome Status</div>
+              <div class="mono muted-ink" style="font-size:10px">Outcome Status</div>
               <div class="metric-box-val">${esc(rec.resolution.outcomeLabel)}</div>
             </div>
           </div>
@@ -503,15 +537,16 @@
     } else if (tabName === "steps") {
       drawerBody.innerHTML = `
         <div class="drawer-panel">
-          <div class="mono-label muted">Execution Timeline</div>
           <div class="exec-steps">
             ${rec.steps
               .map(
                 (st) => `
               <div class="exec-step">
                 <span class="exec-step-num">${esc(st.phase)}</span>
-                <h4>${esc(st.title)}</h4>
-                <p>${esc(st.detail)}</p>
+                <div>
+                  <h4>${esc(st.title)}</h4>
+                  <p>${esc(st.detail)}</p>
+                </div>
               </div>`
               )
               .join("")}
@@ -521,13 +556,13 @@
     } else if (tabName === "architecture") {
       drawerBody.innerHTML = `
         <div class="drawer-panel">
-          <div class="info-block" style="padding:14px">
-            <div class="stage-hud-top" style="margin-bottom:8px">
-              <span class="mono-label">4-Layer Pipeline</span>
-              <button type="button" class="chip-btn mono-label" id="drawer-explode-btn">Collapse Stack</button>
+          <div class="info-block dark-box" style="padding:16px">
+            <div class="arch-stage-top mono" style="margin-bottom:8px">
+              <span>4-Layer Pipeline</span>
+              <button type="button" class="btn btn-light btn-sm" id="drawer-explode-btn" style="min-height:28px;font-size:11px;padding:0 11px">Collapse</button>
             </div>
-            <div id="drawer-iso-host" class="iso-host" style="min-height:270px"></div>
-            <div class="mono-hint" style="text-align:center;margin-top:6px">Drag to rotate · Click a plane to inspect exact steps</div>
+            <div id="drawer-iso-host" class="iso-host" style="min-height:260px"></div>
+            <div class="mono" style="text-align:center;color:rgba(255,255,255,0.45);font-size:10px">drag to rotate · click any plane</div>
           </div>
           <div id="drawer-layer-detail" class="info-block"></div>
         </div>
@@ -542,10 +577,10 @@
         initialExploded: true,
         onSelectLayer(layer, items) {
           layerDetail.innerHTML = `
-            <h3 class="block-heading" style="color:${layer.accent}">${layer.num} · ${esc(layer.title)}</h3>
-            <p style="margin:0 0 10px;font-size:13px;color:var(--text-secondary)">${esc(layer.desc)}</p>
+            <h3 class="block-heading" style="color:var(--ink)">${layer.num} · ${esc(layer.title)}</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--ink-body)">${esc(layer.desc)}</p>
             <div class="stack-row">
-              ${items.map((it) => `<span class="stack-tag" style="color:#F8FAFC;border-color:${layer.accent}55">${esc(it)}</span>`).join("")}
+              ${items.map((it) => `<span class="stack-tag">${esc(it)}</span>`).join("")}
             </div>
           `;
         },
@@ -553,36 +588,10 @@
 
       explodeBtn.addEventListener("click", () => {
         const exp = drawerIsoController.toggleExplode();
-        explodeBtn.textContent = exp ? "Collapse Stack" : "Explode Layers";
+        explodeBtn.textContent = exp ? "Collapse" : "Explode";
       });
     } else if (tabName === "preview") {
-      drawerBody.innerHTML = `
-        <div class="drawer-panel">
-          ${rec.coldStartNote ? `<div class="cold-start-banner"><strong>Cold-start note:</strong> This runtime uses a Python backend host that may pause when idle and take a few seconds to wake on first request.</div>` : ""}
-          ${
-            rec.liveUrl
-              ? `<div class="info-block" style="padding:10px">
-                   <iframe src="${esc(rec.liveUrl)}" title="${esc(rec.systemTitle)}" sandbox="allow-scripts allow-same-origin" style="width:100%;height:320px;border:0;border-radius:8px;background:#07090F"></iframe>
-                 </div>`
-              : `<div class="preview-fallback">
-                   <span class="pulse-dot amber"></span>
-                   <h3 style="margin:0;font-family:var(--font-display);font-size:18px">Live URL Not Connected</h3>
-                   <p style="margin:0;max-width:400px;font-size:13.5px;color:var(--text-secondary)">
-                     To keep this atlas strictly anonymized and free of broken frames or fake links, no external preview URL is hardcoded. Connect a verified <code>liveUrl</code> in <code>src/data/prototypes.ts</code> to enable embedded preview.
-                   </p>
-                   <div class="stack-row" style="justify-content:center;margin-top:6px">
-                     ${rec.stack.map((st) => `<span class="stack-tag">${esc(st)}</span>`).join("")}
-                   </div>
-                 </div>`
-          }
-          <div class="info-block">
-            <h3 class="block-heading">Runtime Environment</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--text-secondary)">
-              Target Host: <strong style="color:#F8FAFC">${esc(rec.host || "Standalone")}</strong> &nbsp;·&nbsp; Status: <strong style="color:#F8FAFC;text-transform:uppercase">${esc(rec.status)}</strong>
-            </p>
-          </div>
-        </div>
-      `;
+      renderPreviewTab(rec);
     }
   }
 
@@ -590,31 +599,23 @@
     const filtered = getFilteredSystems();
     if (!filtered.length) return;
     const idx = filtered.findIndex((s) => s.id === state.drawerId);
-    const nextIdx = (idx + delta + filtered.length) % filtered.length;
-    openDrawer(filtered[nextIdx].id, state.lastFocused);
+    openDrawer(filtered[(idx + delta + filtered.length) % filtered.length].id, state.lastFocused);
   }
 
-  // =========================================================================
-  // Scroll-Linked Methodology Progress Bar
-  // =========================================================================
   function initScrollProgress() {
-    const timeline = document.getElementById("methodology-timeline");
     const progress = document.getElementById("timeline-progress");
-    if (!timeline || !progress) return;
-
+    const grid = document.getElementById("methodology-grid");
+    if (!progress || !grid) return;
     function update() {
-      const rect = timeline.getBoundingClientRect();
+      const rect = grid.getBoundingClientRect();
       const vh = window.innerHeight;
-      const pct = Math.max(0, Math.min(1, (vh * 0.8 - rect.top) / (rect.height + vh * 0.2)));
+      const pct = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (rect.height + vh * 0.25)));
       progress.style.width = `${(pct * 100).toFixed(1)}%`;
     }
     window.addEventListener("scroll", update, { passive: true });
     update();
   }
 
-  // =========================================================================
-  // Wire Events & Boot
-  // =========================================================================
   function bindEvents() {
     const searchInput = document.getElementById("search-input");
     const searchClear = document.getElementById("search-clear");
@@ -654,12 +655,11 @@
       syncUI();
     });
 
-    // Drawer controls
     document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
-    drawer.querySelectorAll(".drawer-tab").forEach((btn) => {
-      btn.addEventListener("click", () => setDrawerTab(btn.dataset.tab));
-    });
+    drawer.querySelectorAll(".drawer-tab").forEach((btn) =>
+      btn.addEventListener("click", () => setDrawerTab(btn.dataset.tab))
+    );
     document.getElementById("drawer-prev-btn").addEventListener("click", () => stepDrawer(-1));
     document.getElementById("drawer-next-btn").addEventListener("click", () => stepDrawer(1));
 
@@ -667,7 +667,6 @@
       if (e.key === "Escape" && state.drawerId) closeDrawer();
     });
 
-    // Copy email
     document.getElementById("copy-email-btn").addEventListener("click", async () => {
       const label = document.getElementById("copy-email-label");
       try {
@@ -676,9 +675,7 @@
       } catch {
         label.textContent = meta.owner.email;
       }
-      setTimeout(() => {
-        label.textContent = "Copy Email";
-      }, 2200);
+      setTimeout(() => { label.textContent = "Copy Email"; }, 2200);
     });
 
     window.addEventListener("resize", () => {
@@ -690,6 +687,7 @@
   }
 
   function boot() {
+    initPreloader();
     hydrateMeta();
     syncUI();
     bindEvents();
@@ -698,7 +696,6 @@
 
     const host = document.getElementById("topology-canvas-host");
     const clusters = getClusters();
-    // Wait briefly if Three.js CDN is still deferring
     setTimeout(() => {
       topologyController = window.initTopology3D(host, clusters, selectCategoryFromTopology);
       topologyController.setActiveCategory(state.category);
