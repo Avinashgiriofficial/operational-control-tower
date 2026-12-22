@@ -102,7 +102,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-3pl-prep-recon",
       "name": "3PL Fulfillment Operations",
-      "systemTitle": "FBA Prep & Packing-Slip Discrepancy Tracker",
+      "systemTitle": "Missing Item & Packing-Slip Checker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -174,7 +174,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-claim-evidence-copilot",
       "name": "Shipping Aggregator Claims",
-      "systemTitle": "Claim Evidence Compiler & First-Mile SLA Escalator",
+      "systemTitle": "Shipping Claim & Pickup Tracker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -246,7 +246,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-3pl-client-sla",
       "name": "Multi-Client 3PL Desk",
-      "systemTitle": "3PL Client SLA & Ticket-Escalation Engine",
+      "systemTitle": "Client Reply & Warehouse Delay Tracker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -317,7 +317,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-cross-border-ddp",
       "name": "Cross-Border Shipping Desk",
-      "systemTitle": "Shopify DDP Pre-Qualification & Scan Sentinel",
+      "systemTitle": "Customs & Stuck-Parcel Checker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -389,7 +389,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-weight-dispute-recon",
       "name": "Parcel Weight Reconciliation",
-      "systemTitle": "Hub-Scanner Vision & Weight-Dispute Copilot",
+      "systemTitle": "Weight Mismatch & Dispute Helper",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -461,7 +461,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-weight-corridor-sla",
       "name": "D2C Aggregator Corridor Ops",
-      "systemTitle": "Weight-Dispute & Corridor SLA Sentinel",
+      "systemTitle": "Slow Delivery Route & Weight Tracker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -533,7 +533,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-first-mile-pickup",
       "name": "First-Mile Courier Operations",
-      "systemTitle": "First-Mile Pickup Guard & Reliability Monitor",
+      "systemTitle": "Missed Pickup Alert & Follow-Up",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -605,7 +605,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-ndr-call-auditor",
       "name": "Last-Mile NDR Verification",
-      "systemTitle": "Failed-Delivery Call Auditor & Hub Reattempt Desk",
+      "systemTitle": "Fake Failed-Delivery Checker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -677,7 +677,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-cold-chain-telemetry",
       "name": "Healthcare Cold-Chain Logistics",
-      "systemTitle": "Cold-Chain Lane Blocker & Telemetry Control Tower",
+      "systemTitle": "Cold-Storage Delivery Tracker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -748,7 +748,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-dark-store-freshness",
       "name": "Quick-Commerce Perishables",
-      "systemTitle": "Dark-Store Freshness Radar & Batch Lot Triage",
+      "systemTitle": "Freshness & Expiry Alert Board",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -821,7 +821,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-recycling-yield-epr",
       "name": "B2B Recycling Supply Chain",
-      "systemTitle": "Weighbridge Yield, Shrinkage & EPR Traceability",
+      "systemTitle": "Weighbridge & Batch Traceability Tool",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -893,7 +893,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-freight-kyb-radar",
       "name": "Freight Marketplace Onboarding",
-      "systemTitle": "KYB Onboarding Triage & Payment Risk Radar",
+      "systemTitle": "Carrier Verification & Risk Check",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -964,7 +964,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-factory-rollout-rca",
       "name": "Industrial IoT Deployments",
-      "systemTitle": "Multi-Site Rollout Tracker & Voice-to-RCA",
+      "systemTitle": "Factory Setup & Voice Issue Tracker",
       "category": "Logistics & Supply Chain",
       "accentToken": "cyan",
       "status": "pilot",
@@ -1036,7 +1036,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-apparel-order-triage",
       "name": "D2C Ethnic Apparel Ops",
-      "systemTitle": "Order-Exception Radar & Support Triage Tower",
+      "systemTitle": "Delayed Order & Support Desk",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1108,7 +1108,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-price-erosion-vision",
       "name": "Consumer Goods Marketplace Ops",
-      "systemTitle": "Price Erosion, Batch Returns & Lid Vision Check",
+      "systemTitle": "Price Undercut & Damage Photo Check",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1181,7 +1181,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-streetwear-qc-vision",
       "name": "High-Volume Apparel Manufacturing",
-      "systemTitle": "Micro-Batch QC & AI Unboxing Vision Center",
+      "systemTitle": "Clothing Defect & Unboxing Check",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1253,7 +1253,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-returns-delay-analyzer",
       "name": "Home Goods Returns Desk",
-      "systemTitle": "Self-Serve Returns & Carrier-Delay Analyzer",
+      "systemTitle": "Return Delay & Status Tracker",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1324,7 +1324,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-container-eta-shield",
       "name": "Made-to-Order Furniture Ops",
-      "systemTitle": "Predictive Container-to-Door ETA & Refund Shield",
+      "systemTitle": "Late Shipment & Refund Guard",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1395,7 +1395,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-return-ticket-shield",
       "name": "Fast-Fashion Post-Purchase Ops",
-      "systemTitle": "Return Pickup SLA Tracker & Ticket Closure Guard",
+      "systemTitle": "Slow Return Pickup & Ticket Guard",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1468,7 +1468,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-quality-exchange-suite",
       "name": "Ethnic Apparel Merchandising",
-      "systemTitle": "Vendor Return-Spike Detector & Instant Exchange",
+      "systemTitle": "Defect Alert & Quick Exchange Flow",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1540,7 +1540,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-delivery-refund-shield",
       "name": "Menswear Post-Purchase Shield",
-      "systemTitle": "False-Delivery Verification & Refund SLA Shield",
+      "systemTitle": "False Delivery & Refund Guard",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1613,7 +1613,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-cod-rto-copilot",
       "name": "D2C Food & Beverage Ops",
-      "systemTitle": "COD RTO Shield, Reorder Cohorts & Profit Tracker",
+      "systemTitle": "Cash-on-Delivery Risk & Profit Board",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1685,7 +1685,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-jewellery-grn-copilot",
       "name": "Fine Jewellery Operations",
-      "systemTitle": "GRN Reconciler & Post-Purchase Support Copilot",
+      "systemTitle": "Received Stock & Reply Helper",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1756,7 +1756,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-omnichannel-artisan-tower",
       "name": "Omnichannel Accessories Brand",
-      "systemTitle": "WMS, Artisan Network & Store Ops Control Tower",
+      "systemTitle": "Warehouse, Supplier & Store Stock Board",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1828,7 +1828,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-b2b-order-exception",
       "name": "B2B Industrial Marketplace",
-      "systemTitle": "Automated Order-Exception & Escalation Triage",
+      "systemTitle": "Stuck B2B Order Alert Desk",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1899,7 +1899,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-hygiene-stock-ocr",
       "name": "B2B Hygiene Manufacturing",
-      "systemTitle": "Stock, SLA & Vision OCR Control Tower",
+      "systemTitle": "Invoice Reader & Stock Alert Board",
       "category": "Commerce & Marketplace Ops",
       "accentToken": "emerald",
       "status": "pilot",
@@ -1972,7 +1972,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-lockout-kyc-triage",
       "name": "Micro-Investing & Wealth App",
-      "systemTitle": "Account-Lockout Anomaly & KYC Recovery Workbench",
+      "systemTitle": "Locked Account & ID Recovery Desk",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2043,7 +2043,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-legal-doc-sla",
       "name": "B2B LegalTech & Compliance",
-      "systemTitle": "Document Pre-Checker & Filing SLA Tracker",
+      "systemTitle": "Document Check & Filing Deadline Tracker",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2114,7 +2114,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-cbs-legacy-migration",
       "name": "Cooperative Banking Platform",
-      "systemTitle": "Legacy CBS Migration & Compliance Copilot",
+      "systemTitle": "Old-to-New Bank Data Checker",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2186,7 +2186,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-pro-sla-drift",
       "name": "Tax & Accounting Marketplace",
-      "systemTitle": "Pro SLA Drift Monitor & Deadline Escalation Copilot",
+      "systemTitle": "Missed Deadline & Backup Handoff Tool",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2257,7 +2257,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-guarantor-sla-desk",
       "name": "Tenancy Guarantor Platform",
-      "systemTitle": "Guarantor SLA & Claim Triage Workbench",
+      "systemTitle": "Rent Claim & Missing Document Tracker",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2328,7 +2328,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-churn-bug-clusters",
       "name": "Legal Billing SaaS",
-      "systemTitle": "Churn-Risk & Revenue-Weighted Bug Clustering",
+      "systemTitle": "Top Customer Bug & Churn Finder",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2399,7 +2399,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-server-load-copilot",
       "name": "Web Hosting Infrastructure",
-      "systemTitle": "Server Load Spike Alert & First-Response Suite",
+      "systemTitle": "Server Slowdown & Quick Reply Helper",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2470,7 +2470,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-inventory-bi-sla",
       "name": "Manufacturing ERP SaaS",
-      "systemTitle": "Inventory BI & Support SLA Triage Workbench",
+      "systemTitle": "Stock Alert & Fast Support Desk",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2541,7 +2541,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-field-ops-qb-recon",
       "name": "Field-Service Software Platform",
-      "systemTitle": "Field-Ops BI & Accounting Reconciliation Workbench",
+      "systemTitle": "Job Report & Clean Export Tool",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2612,7 +2612,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-fleet-fairness-sentinel",
       "name": "Urban Car-Share Platform",
-      "systemTitle": "Pre-Charge Fleet Fairness & Telematics Sentinel",
+      "systemTitle": "Unfair Fee & Trip Auditor",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2683,7 +2683,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-travel-agent-refunds",
       "name": "Group Travel & Consolidator Ops",
-      "systemTitle": "Agent Scorecard & Refund Ageing Operations Suite",
+      "systemTitle": "Travel Agent & Refund Tracker",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2755,7 +2755,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-hospitality-ipo-ops",
       "name": "Multi-Site Hospitality Group",
-      "systemTitle": "Scale-Ready Operations & Automated Triage Suite",
+      "systemTitle": "Multi-Location Issue & Task Board",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2826,7 +2826,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-clinic-fleet-rag",
       "name": "Connected Health Kiosk Network",
-      "systemTitle": "Predictive Fleet Ops & Multilingual Field RAG",
+      "systemTitle": "Health Machine Uptime & Repair Guide",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2899,7 +2899,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-sales-funnel-sentinel",
       "name": "SME Sales-CRM SaaS",
-      "systemTitle": "AI Funnel, Routing-Bug Sentinel & Onboarding Studio",
+      "systemTitle": "Lead-Routing & Setup Issue Finder",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
@@ -2971,7 +2971,7 @@ window.CONTROL_TOWER_DATA = {
     {
       "id": "sys-studio-gpu-radar",
       "name": "Media AI Localization Studio",
-      "systemTitle": "GPU Scene Cost & Revision-Loop Radar",
+      "systemTitle": "Render Cost & Rework Tracker",
       "category": "Fintech, Compliance & SaaS Ops",
       "accentToken": "amber",
       "status": "pilot",
