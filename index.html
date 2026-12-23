@@ -2048,8 +2048,9 @@
 
           const cx = w * 0.5 + mx;
           const cy = h * 0.48 + my;
-          const maxRx = Math.max(w, 680) * 0.62;
-          const maxRy = maxRx * 0.34;
+          const isMobilePortrait = w < 760 && h > w;
+          const maxRx = isMobilePortrait ? Math.max(w, 680) * 0.72 : Math.max(w, 680) * 0.62;
+          const maxRy = isMobilePortrait ? h * 0.50 : maxRx * 0.34;
 
           const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxRx * 0.34);
           glow.addColorStop(0, "rgba(255,255,255,0.16)");
