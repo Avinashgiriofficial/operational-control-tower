@@ -574,10 +574,10 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+      font-size: clamp(2.4rem, 6.6vw, 5.75rem);
       font-weight: 600;
-      line-height: 1.04;
-      letter-spacing: -0.032em;
+      line-height: 1.0;
+      letter-spacing: -0.055em;
       color: #FFFFFF;
       text-wrap: balance;
     }
@@ -656,22 +656,6 @@
       padding: clamp(68px, 8.5vw, 120px) 0;
     }
 
-    .m-row-progress {
-      height: 2px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      overflow: hidden;
-      margin-top: -6px;
-    }
-    .m-row-progress span {
-      display: block;
-      height: 100%;
-      width: 28%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), #FFFFFF);
-      transition: transform 0.12s linear;
-    }
-
     .white-finale {
       position: relative;
       z-index: 2;
@@ -680,7 +664,6 @@
       border-top-left-radius: clamp(22px, 3.2vw, 34px);
       border-top-right-radius: clamp(22px, 3.2vw, 34px);
       margin-top: -32px;
-      scroll-margin-top: 0;
       box-shadow: 0 -28px 80px rgba(0, 0, 0, 0.42);
       padding: clamp(112px, 13vw, 168px) 0 36px;
     }
@@ -894,13 +877,9 @@
     .arch-split { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 40px; align-items: stretch; }
     @media (min-width: 900px) { .arch-split { grid-template-columns: 0.92fr 1.08fr; } }
 
-    .layer-stack-list { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+    .layer-stack-list { display: flex; flex-direction: column; gap: 12px; }
 
     .layer-card {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
       text-align: left;
       padding: 18px 20px;
       border-radius: 18px;
@@ -1122,11 +1101,11 @@
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.34s var(--ease-spring);
-      box-shadow: -28px 0 64px -20px rgba(0, 0, 0, 0.85);
+      transition: transform 0.34s var(--ease-spring), box-shadow 0.25s ease;
+      box-shadow: none;
     }
 
-    .drawer.open { transform: translateX(0); }
+    .drawer.open { transform: translateX(0); box-shadow: -28px 0 64px -20px rgba(0, 0, 0, 0.85); }
 
     .drawer-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line-dark); display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
     .drawer-tabs-wrap { padding: 14px 24px; border-bottom: 1px solid var(--line-dark); }
@@ -1373,10 +1352,10 @@
       gap: 10px;
       padding: 9px 13px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
       font-size: 12px;
-      color: #CBD5E1;
+      color: var(--dark-muted);
       text-align: left;
       transition: all 0.2s var(--ease-spring);
     }
@@ -1419,7 +1398,7 @@
       }
       .m-group-nav { display: none; }
       .container { padding-inline: 16px; }
-      .hero { min-height: auto; padding: 104px 0 56px; }
+      .hero { min-height: 100svh; padding: 96px 0 36px; }
       .hero-title { font-size: clamp(34px, 9.8vw, 58px); line-height: 1.03; letter-spacing: -0.045em; }
       .hero-line { gap: 8px; }
       .inline-icon { width: 42px; height: 42px; }
@@ -1604,8 +1583,8 @@
         <!-- Editorial Grid View (Desktop 3-col) -->
         <div class="systems-grid" id="systems-grid"></div>
 
-        <!-- Grouped Horizontal Swipe Carousels (Desktop + Mobile) -->
-        <div class="mobile-groups" id="mobile-groups" aria-label="Grouped operational systems"></div>
+        <!-- Mobile Grouped Horizontal Swipe Carousels (<= 760px) -->
+        <div class="mobile-groups" id="mobile-groups" aria-label="Grouped mobile systems"></div>
 
         <!-- Matrix Table View -->
         <div class="matrix-shell hidden" id="matrix-shell">
@@ -2281,22 +2260,8 @@
             <div class="m-swipe-row" id="row-${gi}">
               ${items.map(item => buildCardHtml(item, state.records.indexOf(item))).join("")}
             </div>
-            <div class="m-row-progress" aria-hidden="true"><span id="prog-${gi}"></span></div>
           </div>
         `).join("");
-
-      mobileGroups.querySelectorAll(".m-swipe-row").forEach((row) => {
-        const idx = row.id.replace("row-", "");
-        const bar = document.getElementById(`prog-${idx}`);
-        if (!bar) return;
-        const updateBar = () => {
-          const maxScroll = Math.max(1, row.scrollWidth - row.clientWidth);
-          const ratio = Math.min(1, Math.max(0, row.scrollLeft / maxScroll));
-          bar.style.transform = `translateX(${(ratio * 257).toFixed(1)}%)`;
-        };
-        row.addEventListener("scroll", updateBar, { passive: true });
-        updateBar();
-      });
 
       mobileGroups.querySelectorAll("[data-scroll-dir]").forEach(btn => {
         btn.addEventListener("click", () => {
