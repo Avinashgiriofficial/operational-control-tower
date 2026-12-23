@@ -1196,53 +1196,165 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Mobile Grouped Horizontal Swipe Carousels (<= 768px) */
-    .mobile-groups { display: none; flex-direction: column; gap: 28px; }
-    .m-group { display: flex; flex-direction: column; gap: 12px; }
+    /* Grouped Horizontal Swipe / Scroll Carousels (Desktop + Mobile) */
+    .mobile-groups { display: flex; flex-direction: column; gap: 36px; }
+    .systems-grid { display: none !important; }
+    .m-group { display: flex; flex-direction: column; gap: 14px; }
     .m-group-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 0 2px;
+      flex-wrap: wrap;
+    }
+    .m-group-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
     }
     .m-group-title {
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: clamp(1.22rem, 1.8vw, 1.48rem);
       font-weight: 600;
       letter-spacing: -0.025em;
-      color: var(--ink);
+      color: #FFFFFF;
     }
     .m-group-meta {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-faint);
+      color: var(--dark-muted);
       white-space: nowrap;
+    }
+    .m-group-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .m-swipe-row {
       display: flex;
-      gap: 12px;
+      gap: 18px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 10px;
+      padding: 4px 2px 12px;
       scrollbar-width: none;
     }
     .m-swipe-row::-webkit-scrollbar { display: none; }
     .m-swipe-row .sys-card {
-      flex: 0 0 84vw;
-      max-width: 340px;
+      flex: 0 0 calc((100% - 36px) / 3);
+      min-width: 310px;
       scroll-snap-align: start;
       opacity: 1 !important;
-      filter: none !important;
       transform: none !important;
+    }
+    @media (max-width: 1120px) {
+      .m-swipe-row .sys-card {
+        flex: 0 0 calc((100% - 18px) / 2);
+        min-width: 290px;
+      }
+    }
+
+    /* Section 2 — Directional Aimed Result / Impact Band */
+    .impact-band {
+      position: relative;
+      z-index: 2;
+      padding: clamp(64px, 7.5vw, 104px) 0;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+    .impact-card {
+      padding: 26px 24px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(14, 18, 26, 0.72) 56%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), 0 18px 40px -20px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .impact-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-dark-soft);
+    }
+    .impact-card-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    .impact-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .impact-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .impact-metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .impact-metric-label {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .impact-metric-pct {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .impact-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .impact-bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.48), #FFFFFF);
+    }
+    .impact-note {
+      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--dark-muted);
+      line-height: 1.6;
+    }
+    @media (max-width: 960px) {
+      .impact-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 760px) {
-      .systems-grid { display: none !important; }
-      .mobile-groups:not(.hidden) { display: flex; }
+      .m-swipe-row { gap: 12px; }
+      .m-swipe-row .sys-card {
+        flex: 0 0 84vw;
+        min-width: 0;
+        max-width: 340px;
+      }
+      .m-group-nav { display: none; }
       .container { padding-inline: 16px; }
       .hero { min-height: auto; padding: 104px 0 56px; }
       .hero-title { font-size: clamp(34px, 9.8vw, 58px); line-height: 1.03; letter-spacing: -0.045em; }
@@ -1328,6 +1440,7 @@
     <div class="nav-dropdown" id="nav-dropdown" aria-hidden="true">
       <div class="dd-links">
         <a href="#overview">Overview</a>
+        <a href="#impact">Aimed Impact</a>
         <a href="#systems">Systems Atlas</a>
         <a href="#architecture">Architecture</a>
         <a href="#methodology">Methodology</a>
@@ -1367,13 +1480,120 @@
       </div>
 
       <div class="container hero-foot">
-        <a href="#systems" class="glass-btn glass-btn-dark glass-icon-btn" aria-label="Scroll to Systems Atlas">
+        <a href="#impact" class="glass-btn glass-btn-dark glass-icon-btn" aria-label="Scroll to Aimed Impact">
           <span aria-hidden="true" style="font-size:15px;line-height:1;">↓</span>
         </a>
       </div>
     </section>
 
-    <!-- CHAPTER 2 — DARK SMOKED GLASS SYSTEMS ATLAS -->
+    <!-- PAGE 2 — AIMED RESULT / DIRECTIONAL IMPACT OVERVIEW (B2B, D2C, LOGISTICS) -->
+    <section class="impact-band" id="impact" data-theme="dark">
+      <div class="container">
+        <span class="eyebrow" style="color:rgba(248,250,252,0.68);"><span class="micro-sq"></span><span>Aimed Result Range</span></span>
+        <h2 class="display-dark" style="margin-top:14px;max-width:780px;">What solving these bottlenecks can unlock.</h2>
+        <p style="margin-top:14px;max-width:650px;font-size:15px;color:var(--dark-muted);line-height:1.6;">
+          Realistic percentage targets across D2C, B2B, and Logistics startups once manual triage, delayed alerts, and repeat exceptions are replaced with structured workflows.
+        </p>
+
+        <div class="impact-grid">
+          <article class="impact-card">
+            <div class="impact-card-head">
+              <h3 class="impact-card-title">D2C &amp; Commerce</h3>
+              <span class="mono" style="font-size:10px;color:var(--dark-muted);">TARGET RANGE</span>
+            </div>
+            <div class="impact-metrics">
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Faster order &amp; return ticket handling</span>
+                  <span class="impact-metric-pct">~30–45%</span>
+                </div>
+                <div class="impact-bar"><span style="width:42%"></span></div>
+              </div>
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Fewer repeat defect &amp; sizing returns</span>
+                  <span class="impact-metric-pct">~15–25%</span>
+                </div>
+                <div class="impact-bar"><span style="width:24%"></span></div>
+              </div>
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Drop in "where is my order/refund?" pings</span>
+                  <span class="impact-metric-pct">~25–40%</span>
+                </div>
+                <div class="impact-bar"><span style="width:36%"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="impact-card">
+            <div class="impact-card-head">
+              <h3 class="impact-card-title">B2B &amp; SaaS Ops</h3>
+              <span class="mono" style="font-size:10px;color:var(--dark-muted);">TARGET RANGE</span>
+            </div>
+            <div class="impact-metrics">
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Less manual ticket &amp; document review</span>
+                  <span class="impact-metric-pct">~35–55%</span>
+                </div>
+                <div class="impact-bar"><span style="width:50%"></span></div>
+              </div>
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Earlier catching of missed deadlines</span>
+                  <span class="impact-metric-pct">~40–60%</span>
+                </div>
+                <div class="impact-bar"><span style="width:56%"></span></div>
+              </div>
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Cleaner export &amp; onboarding accuracy</span>
+                  <span class="impact-metric-pct">~20–35%</span>
+                </div>
+                <div class="impact-bar"><span style="width:32%"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="impact-card">
+            <div class="impact-card-head">
+              <h3 class="impact-card-title">Logistics &amp; Freight</h3>
+              <span class="mono" style="font-size:10px;color:var(--dark-muted);">TARGET RANGE</span>
+            </div>
+            <div class="impact-metrics">
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Faster weight &amp; shipping claim prep</span>
+                  <span class="impact-metric-pct">~40–60%</span>
+                </div>
+                <div class="impact-bar"><span style="width:55%"></span></div>
+              </div>
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Fewer preventable failed deliveries</span>
+                  <span class="impact-metric-pct">~15–25%</span>
+                </div>
+                <div class="impact-bar"><span style="width:23%"></span></div>
+              </div>
+              <div class="impact-metric">
+                <div class="impact-metric-top">
+                  <span class="impact-metric-label">Faster pickup &amp; route issue escalation</span>
+                  <span class="impact-metric-pct">~30–50%</span>
+                </div>
+                <div class="impact-bar"><span style="width:45%"></span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="impact-note">
+          * Directional percentage targets — not verified live actuals. Exact gains depend on each team’s current volume, baseline process, and data availability.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 — DARK SMOKED GLASS SYSTEMS ATLAS -->
     <section class="white-sheet" id="systems" data-theme="dark">
       <div class="container">
         <div class="chapter-head-split">
@@ -1542,7 +1762,7 @@
     <!-- CHAPTER 6 — PURE WHITE FINALE & 3D SPINNING COIN FOOTER -->
     <footer class="white-finale" id="contact" data-theme="light">
       <div class="container finale-center">
-        <h2 class="finale-title">Facing similar bottlenecks?<br/>Let’s walk through them.</h2>
+        <h2 class="finale-title">Facing operational bottlenecks?<br/>Let’s walk through them.</h2>
         <p class="finale-sub">If your team is losing hours to SLA slips, manual triage, or recurring exceptions, connect for a quick 10-minute walkthrough.</p>
 
         <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
@@ -2072,17 +2292,33 @@
 
       mobileGroups.innerHTML = Array.from(grouped.entries())
         .filter(([, items]) => items.length > 0)
-        .map(([cluster, items]) => `
+        .map(([cluster, items], gi) => `
           <div class="m-group">
             <div class="m-group-head">
-              <h3 class="m-group-title">${esc(mobileGroupLabel(cluster))}</h3>
-              <span class="m-group-meta">Swipe → (${items.length})</span>
+              <div class="m-group-title-wrap">
+                <h3 class="m-group-title">${esc(mobileGroupLabel(cluster))}</h3>
+                <span class="m-group-meta">${items.length} systems</span>
+              </div>
+              <div class="m-group-nav">
+                <span class="m-group-meta">Swipe →</span>
+                <button type="button" class="glass-btn glass-btn-dark glass-icon-btn-sm" data-scroll-dir="-1" data-row="row-${gi}" aria-label="Scroll left">←</button>
+                <button type="button" class="glass-btn glass-btn-dark glass-icon-btn-sm" data-scroll-dir="1" data-row="row-${gi}" aria-label="Scroll right">→</button>
+              </div>
             </div>
-            <div class="m-swipe-row">
+            <div class="m-swipe-row" id="row-${gi}">
               ${items.map(item => buildCardHtml(item, state.records.indexOf(item))).join("")}
             </div>
           </div>
         `).join("");
+
+      mobileGroups.querySelectorAll("[data-scroll-dir]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const row = document.getElementById(btn.dataset.row);
+          if (!row) return;
+          const step = Math.max(320, row.clientWidth * 0.72);
+          row.scrollBy({ left: Number(btn.dataset.scrollDir) * step, behavior: "smooth" });
+        });
+      });
 
       grid.querySelectorAll("[data-open]").forEach(btn => {
         btn.addEventListener("click", () => openDrawer(Number(btn.dataset.open), btn.dataset.tab));
