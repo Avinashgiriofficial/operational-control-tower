@@ -2002,7 +2002,7 @@
 
       const count = window.innerWidth < 760 ? 150 : 220;
       const pts = Array.from({ length: count }, () => {
-        const r = 0.04 + Math.pow(Math.random(), 0.78) * 1.02;
+        const r = 0.05 + Math.pow(Math.random(), 0.72) * 0.96;
         return {
           r,
           a: Math.random() * Math.PI * 2,
@@ -2047,10 +2047,9 @@
           my += (tmy - my) * 0.06;
 
           const cx = w * 0.5 + mx;
-          const cy = h * 0.5 + my;
-          const diag = Math.hypot(w, h);
-          const maxRx = diag * 0.60;
-          const maxRy = diag * 0.50;
+          const cy = h * 0.48 + my;
+          const maxRx = Math.max(w, 680) * 0.62;
+          const maxRy = maxRx * 0.34;
 
           const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxRx * 0.34);
           glow.addColorStop(0, "rgba(255,255,255,0.16)");
